@@ -267,21 +267,23 @@ a.chip:hover { border-color: var(--line-strong); }
 .list li { margin-bottom: var(--s-1); }
 .nextbar { display: flex; justify-content: space-between; align-items: center; gap: var(--s-3); margin-top: var(--s-5); flex-wrap: wrap; }
 .summary-line { font-size: 1.2rem; margin: 0; }
-.see-bar { display: flex; justify-content: space-between; align-items: center; gap: var(--s-3); flex-wrap: wrap; margin-bottom: var(--s-4); }
-.see-bar p { margin: 0; flex: 1 1 18rem; }
-.example { display: grid; gap: var(--s-1); }
-.examples { display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.lesson-examples h2 { margin-bottom: var(--s-2); }
+.lesson-examples > p { margin: 0 0 var(--s-4); }
+.example-controls { display: flex; justify-content: flex-end; margin-bottom: var(--s-3); }
+.example { display: flex; min-width: 0; }
+.example .verse { display: flex; flex-direction: column; width: 100%; }
+.example .verse .ar { font-size: clamp(1.875rem, 4.8vw, 2.65rem); line-height: 2.05; }
+.example .verse-foot { margin-top: auto; padding-top: var(--s-2); }
+.examples { display: grid; gap: var(--s-4); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.example-extra { margin-top: var(--s-5); }
+.example-extra summary { cursor: pointer; padding: var(--s-3) var(--s-4); border: 1px solid var(--line-strong); border-radius: var(--r-lg); background: var(--surface); font-weight: 600; }
+.example-extra[open] summary { margin-bottom: var(--s-4); }
 
 /* ---------- practice hub ---------- */
 .due-card { display: flex; gap: var(--s-4); align-items: center; justify-content: space-between; flex-wrap: wrap; border: 1px solid var(--n-700); background: linear-gradient(90deg, var(--n-900), var(--v-900)); border-radius: var(--r-xl); padding: var(--s-5); }
 .due-card b { font-family: var(--font-mono); font-weight: 300; font-size: 2rem; }
-.deck { display: flex; flex-direction: column; gap: var(--s-1); text-decoration: none; color: var(--ink); background: var(--surface); border-radius: var(--r-lg); padding: var(--s-4); border: 1px solid var(--line); transition: border-color var(--fast) var(--ease); }
-.deck:hover { border-color: var(--primary); }
-.deck h3 { margin: 0; font-size: 1.05rem; }
-.deck .counts { font-size: .6875rem; color: var(--muted); }
 .meter { display: block; height: 3px; margin-top: var(--s-2); background: var(--line); border-radius: var(--r-pill); overflow: hidden; }
 .meter > i { display: block; height: 100%; background: var(--primary); border-radius: var(--r-pill); }
-.deck .meter { margin-top: auto; }
 .today-line { display: flex; align-items: center; gap: var(--s-3); margin-top: var(--s-3); max-width: 26rem; }
 .today-line .meter { flex: 1; min-width: 5rem; margin: 0; }
 .due-card .today-line .count { font-family: var(--font-mono); direction: ltr; unicode-bidi: isolate; }
@@ -293,8 +295,6 @@ a.chip:hover { border-color: var(--line-strong); }
 .num-toggle { min-width: 3.5rem; }
 .toggle { min-height: 2.75rem; border: 1px solid var(--line-strong); background: transparent; color: var(--ink); border-radius: var(--r-md); padding: var(--s-1) var(--s-3); cursor: pointer; touch-action: manipulation; }
 .toggle[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
-details.more { margin-top: var(--s-5); }
-details.more summary { cursor: pointer; font-family: var(--font-mono); padding: var(--s-2) 0; }
 
 /* ---------- session ---------- */
 .session { max-width: 760px; margin: 0 auto; }
