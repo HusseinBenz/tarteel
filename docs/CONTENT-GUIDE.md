@@ -21,9 +21,11 @@ Examples are *references* to the Quran, never copied Arabic. In `content/levels/
 | `at` | The words to show, typed in plain Arabic without diacritics. They are matched against the verse by consonant skeleton (all alifs and hamza forms are ignored, so `مالك` and `ملك` both match مَـٰلِكِ). If the phrase occurs twice, add `"nth": 2`. |
 | `words` | Alternative to `at`: an explicit 1-based range, e.g. `[3, 4]`. |
 | `all` | `true` for the whole verse. |
+| `context` | A 1-based range of two to five words that includes a single-word target in a longer verse. |
+| `with_next` | Pair a one-word verse with the next complete verse, up to five words total. |
 | `note` | A short hint shown with the example. |
 
-Full verses are best for the final level; two to three words are best for a rule.
+Single-word targets in verses of two to five words automatically use the whole verse. For a longer verse, give the target a `context` range. Use `card_key` to preserve review history when replacing a published example's target.
 
 ## Add a lesson
 
@@ -37,7 +39,7 @@ Add an object to a level's `lessons` array. Required: `id` (unique, lowercase), 
 | `how`, `tips`, `mistakes`, `spot` | Step lists and notes |
 | `colors` | Rule colors to show as chips (ids from `legend.json`) |
 | `examples` | Practice fragments. **Each becomes a Recite card** |
-| `showcase` | Fragments shown on the lesson page only (no cards) |
+| `showcase` | Website recitation examples. When the lesson also has core examples, these appear under **More examples**. Add `note_ar` for an Arabic listening hint. |
 | `cards` | Extra question/answer cards: `{"q": "...", "a": "..."}` |
 | `identify` | A question such as `"What happens to the noon sakinah here?"`. Lessons in the same level with the *same* question form a multiple-choice family. A lesson with no sibling gets no identify cards |
 | `auto_cards` | `false` to skip the automatically generated "What is…?" cards (overviews) |

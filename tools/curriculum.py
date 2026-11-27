@@ -101,6 +101,14 @@ class ContentError(Exception):
     pass
 
 
+MAX_CONTEXT_WORDS = 5
+
+
+def fragment_id(key: str, first: int, last: int) -> str:
+    surah, ayah = (int(part) for part in key.split(":"))
+    return f"{surah:03d}{ayah:03d}_{first:03d}-{last:03d}"
+
+
 def resolve_example(spec: dict, where: str) -> dict:
     key = spec["ref"]
     words = q.words_of(key)
@@ -120,12 +128,44 @@ def resolve_example(spec: dict, where: str) -> dict:
             raise ContentError(f"{where}: {key} '{spec['at']}' occurrence #{nth + 1} not found")
         first = hits[nth] + 1
         last = first + len(target) - 1
-    frag = q.fragment(key, first, last)
+    if not 1 <= first <= last <= n:
+        raise ContentError(f"{where}: {key} word range {first}-{last} outside 1..{n}")
+
+    focus_id = fragment_id(key, first, last)
+    card_key = spec.get("card_key", focus_id)
+    if spec.get("with_next"):
+        surah, ayah = key.split(":")
+        next_key = f"{surah}:{int(ayah) + 1}"
+        if n != 1 or 1 + q.word_count(next_key) > MAX_CONTEXT_WORDS:
+            raise ContentError(f"{where}: with_next needs a one-word verse followed by at most four words")
+        frag = q.verse_pair(key, next_key)
+        fid = f"{focus_id}-to-{frag['ayah_end']:03d}"
+    else:
+        if first == last:
+            if 2 <= n <= MAX_CONTEXT_WORDS:
+                first, last = 1, n
+            elif "context" in spec:
+                start, end = spec["context"]
+                if not (1 <= start <= first <= end <= n and 2 <= end - start + 1 <= MAX_CONTEXT_WORDS):
+                    raise ContentError(f"{where}: {key} context must contain word {first} and span 2–{MAX_CONTEXT_WORDS} words")
+                first, last = start, end
+            else:
+                raise ContentError(f"{where}: {key} needs a short context or with_next")
+        frag = q.fragment(key, first, last)
+        fid = fragment_id(key, first, last)
+
+    verse_label = str(frag["ayah"])
+    verse_title = "Verse"
+    if "ayah_end" in frag:
+        verse_label += f"–{frag['ayah_end']}"
+        verse_title = "Verses"
     frag["note"] = spec.get("note", "")
-    frag["id"] = f"{frag['surah']:03d}{frag['ayah']:03d}_{first:03d}-{last:03d}"
-    frag["audio"] = f"audio/{frag['id']}.mp3"
-    frag["label"] = f"{frag['surah_name']} {key}"
-    frag["label_long"] = f"Surah {frag['surah_name']} ({frag['surah']}) · Verse {frag['ayah']}"
+    frag["note_ar"] = spec.get("note_ar")
+    frag["card_key"] = card_key
+    frag["id"] = fid
+    frag["audio"] = f"audio/{fid}.mp3"
+    frag["label"] = f"{frag['surah_name']} {frag['surah']}:{verse_label}"
+    frag["label_long"] = f"Surah {frag['surah_name']} ({frag['surah']}) · {verse_title} {verse_label}"
     if not frag["whole_verse"]:
         frag["label_long"] += " · part of the verse"
     return frag
@@ -137,7 +177,7 @@ def _validate(lesson: dict, ex: dict, where: str) -> None:
         raise ContentError(f"{where}: {ex['ref']} words {ex['words']} has classes {ex['classes']}, expected one of {expect}\n   text: {ex['plain_q']}")
     chk = lesson.get("check")
     if chk == "verse_end":
-        if ex["words"][1] != q.word_count(ex["ref"]):
+        if not ex["whole_verse"] and ex["words"][1] != q.word_count(ex["ref"]):
             raise ContentError(f"{where}: {ex['ref']} fragment must end at the end of the verse (words {ex['words']})")
     elif chk and not CHECKS[chk](ex["plain_q"]):
         raise ContentError(f"{where}: {ex['ref']} words {ex['words']} fails check '{chk}'\n   text: {ex['plain_q']}")
@@ -165,8 +205,7 @@ def load() -> dict:
                     where = f"L{lvl['level']}/{lid}/{kind}#{n}"
                     try:
                         ex = resolve_example(spec, where)
-                        if kind == "examples":
-                            _validate(lesson, ex, where)
+                        _validate(lesson, ex, where)
                         resolved.append(ex)
                     except (ContentError, KeyError, ValueError) as exc:
                         errors.append(str(exc) if isinstance(exc, ContentError) else f"{where}: {exc!r} spec={spec}")

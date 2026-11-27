@@ -40,7 +40,7 @@ def build() -> dict:
     def keep_frag(frag: dict) -> str:
         fid = frag["id"]
         if fid not in frags:
-            frags[fid] = {k: v for k, v in frag.items() if k not in ("markup", "note")}
+            frags[fid] = {k: v for k, v in frag.items() if k not in ("markup", "note", "note_ar", "card_key")}
         return fid
 
     # identify families: lessons in one level that share the same prompt
@@ -83,11 +83,15 @@ def build() -> dict:
             ex_entries = []
             for ex in ls.get("examples", []):
                 fid = keep_frag(ex)
-                ex_entries.append({"f": fid, "note": ex["note"]})
-                add({"id": f"r:{lid}:{fid}", "t": "r", "f": fid})
+                card_key = ex["card_key"]
+                recite_id = f"r:{lid}:{card_key}"
+                entry = {"f": fid, "note": ex["note"], "r": recite_id}
+                ex_entries.append(entry)
+                add({"id": recite_id, "t": "r", "f": fid})
                 if identify_on:
+                    entry["i"] = f"i:{lid}:{card_key}"
                     add({
-                        "id": f"i:{lid}:{fid}",
+                        "id": entry["i"],
                         "t": "i",
                         "f": fid,
                         "prompt": ls["identify"],
@@ -96,7 +100,10 @@ def build() -> dict:
                     })
             show_entries = []
             for ex in ls.get("showcase", []):
-                show_entries.append({"f": keep_frag(ex), "note": ex["note"]})
+                entry = {"f": keep_frag(ex), "note": ex["note"]}
+                if ex["note_ar"]:
+                    entry["note_ar"] = ex["note_ar"]
+                show_entries.append(entry)
 
             lessons[lid] = {
                 "id": lid,

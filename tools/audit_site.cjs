@@ -9,6 +9,8 @@ const http = require('node:http');
 const assert = require('node:assert/strict');
 const vm = require('node:vm');
 const site = path.resolve(__dirname, '../site');
+assert.ok(!fs.existsSync(path.join(site, 'downloads')), 'Anki packages live outside the website');
+assert.ok(!fs.existsSync(path.join(site, 'data/downloads.js')), 'The website has no download manifest');
 const data = {};
 vm.runInNewContext(fs.readFileSync(path.join(site, 'data/content.js'), 'utf8'), { window: data });
 vm.runInNewContext(fs.readFileSync(path.join(site, 'data/ar.js'), 'utf8'), { window: data });
@@ -31,6 +33,12 @@ for (const deck of en.decks) for (const id of deck.cards) assert.ok(en.cards.som
 for (const [id, frag] of Object.entries(en.frags)) {
   const t = frag.timing;
   assert.ok(t && t.dur > 0, `No timing: ${id}`);
+  assert.ok(t.words.length >= 2, `Audio example needs at least two words: ${id}`);
+  if (frag.ayah_end) {
+    assert.equal(frag.ayah_end, frag.ayah + 1);
+    assert.ok(frag.whole_verse && t.words.length <= 5, `Verse pair should have at most five words: ${id}`);
+    assert.equal(ar.frags[id].ayah_end, frag.ayah_end);
+  }
   assert.equal(t.words.length, frag.words[1] - frag.words[0] + 1, `Timing count: ${id}`);
   t.words.forEach((w, i) => assert.ok(w[0] >= 0 && w[0] <= w[1] && w[1] <= t.dur && (!i || t.words[i - 1][0] <= w[0]), `Timing order: ${id}`));
   assert.deepEqual(ar.frags[id].timing, t);
@@ -60,6 +68,11 @@ const server = http.createServer((req, res) => {
       await page.goto(base + '?lang=' + lang);
       await page.evaluate(() => document.fonts.ready);
       assert.equal(await page.locator('html').getAttribute('dir'), lang === 'ar' ? 'rtl' : 'ltr');
+      for (const route of ['/', '/about', '/practice']) {
+        await page.goto(base + '?lang=' + lang + '#' + route);
+        assert.equal(await page.locator('#app a[href*="downloads/"], #app .deck').count(), 0);
+        assert.doesNotMatch(await page.locator('#app').innerText(), /Anki|\bdecks?\b/i);
+      }
       const routes = ['/', '/path', '/practice', '/symbols', '/colors', '/about', ...en.levels.map(l => '/level/' + l.level), ...Object.keys(en.lessons).flatMap(id => ['learn', 'see', 'try'].map(s => `/lesson/${id}/${s}`))];
       for (const width of [390, 1280]) for (const theme of ['light', 'dark']) {
         await page.setViewportSize({ width, height: 900 });
@@ -140,6 +153,12 @@ const server = http.createServer((req, res) => {
       page.on('pageerror', error => errors.push(error.message));
       // Every settings click must act exactly once, however often the page was visited.
       const checkSettings = async () => {
+        await page.evaluate(id => {
+          const state = JSON.parse(localStorage.getItem('tarteel.v1'));
+          state.cards = { [id]: { due: 0, reps: 1 } };
+          localStorage.setItem('tarteel.v1', JSON.stringify(state));
+        }, en.cards.find(c => c.t === 'c').id);
+        await page.reload();
         for (let visit = 0; visit < 3; visit++) {
           await page.evaluate(() => { location.hash = '/path'; });
           await page.locator('#lesson-search').waitFor();
@@ -147,19 +166,16 @@ const server = http.createServer((req, res) => {
           await page.locator('#practice-settings').waitFor();
         }
         const toggle = page.locator('.toggle[data-type="c"]');
-        await page.locator('details.more summary').click();
-        const counts = await page.locator('.deck .counts').first().innerText();
+        assert.equal(await page.locator('#practice-decks, .deck').count(), 0);
+        const due = page.locator('#practice-due .due-card b').first();
+        assert.equal(await due.innerText(), '1');
         for (const expected of ['false', 'true', 'false', 'true', 'false', 'true']) {
           await toggle.click();
           assert.equal(await toggle.getAttribute('aria-pressed'), expected, 'A settings click must flip exactly once');
           assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('tarteel.v1')).settings.types.c), expected === 'true');
+          assert.equal(await due.innerText(), expected === 'true' ? '1' : '0');
         }
-        assert.equal(await page.locator('.deck .counts').first().innerText(), counts);
         assert.ok(await toggle.evaluate(b => b === document.activeElement), 'Focus stays on the setting');
-        assert.ok(await page.locator('details.more').evaluate(d => d.open), 'An open section stays open');
-        await toggle.click();
-        assert.notEqual(await page.locator('.deck .counts').first().innerText(), counts, 'Turning off a card type updates the counts');
-        await toggle.click();
         const mode = page.locator('.toggle[data-mode="free"]'), smart = page.locator('.toggle[data-mode="smart"]');
         await mode.click();
         assert.equal(await mode.getAttribute('aria-pressed'), 'true');
@@ -363,11 +379,36 @@ const server = http.createServer((req, res) => {
       assert.equal(await echo.getAttribute('aria-pressed'), 'false');
       assert.equal(await page.locator('.verse.is-turn').count(), 0);
       // Play all moves through the verses in order.
-      await page.locator('#play-all').click();
+      await page.locator('[data-playall]').click();
       await page.locator('.example:nth-child(1) .verse.is-playing').waitFor();
       await page.locator('.example:nth-child(2) .verse.is-playing').waitFor({ timeout: 15000 });
-      await page.locator('#play-all').click();
+      await page.locator('[data-playall]').click();
       assert.equal(await page.locator('.verse.is-playing').count(), 0);
+      // The first Al-'Asr example gives its one-word opening the context of the next verse.
+      await page.goto(base + '?lang=en#/lesson/surah-103/see');
+      const pair = page.locator('.example .verse').first();
+      assert.match(await pair.locator('.label').innerText(), /Verses 1–2/);
+      assert.equal(await pair.locator('.w').count(), 5);
+      await pair.locator('.play').click();
+      await pair.locator('.w[data-w="0"].now').waitFor();
+      await pair.locator('.w[data-w="1"].now').waitFor();
+      await pair.locator('.w[data-w="4"].now').waitFor();
+      // Supplementary examples have their own queue and retain their place across languages.
+      await page.goto(base + '?lang=en#/lesson/harakat/see');
+      const extra = page.locator('.example-extra');
+      assert.match(await extra.locator('summary').innerText(), /More examples \(2\)/);
+      assert.ok(!await extra.locator('.example').first().isVisible());
+      await extra.locator('summary').click();
+      assert.equal(await extra.locator('.example:visible').count(), 2);
+      await extra.locator('[data-playall]').click();
+      await extra.locator('.example').first().locator('.is-playing').waitFor();
+      await extra.locator('summary').click();
+      await extra.locator('.is-playing').waitFor({ state: 'detached' });
+      await extra.locator('summary').click();
+      await page.locator('#btn-language').click();
+      assert.match(await extra.locator('summary').innerText(), /أمثلة إضافية/);
+      assert.match(await extra.locator('.note').first().innerText(), /كسرة اللام/);
+      await page.locator('#btn-language').click();
       // A question side never gives the answer away: its words cannot be tapped.
       await page.evaluate(() => { localStorage.setItem('tarteel.v1', JSON.stringify({ settings: { mode: 'free', types: { r: true, i: false, c: false, s: false, k: false } } })); location.hash = '/practice/lesson-surah-112'; });
       await page.reload();

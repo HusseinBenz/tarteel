@@ -42,6 +42,12 @@
           "ref": "1:7",
           "at": "عليهم غير",
           "note": "Idhhar Shafawi: meem + غ."
+        },
+        {
+          "ref": "105:4",
+          "all": true,
+          "note": "In تَرْمِيهِم بِحِجَارَةٍ the meem sakinah meets a ba. Listen for ikhfa shafawi.",
+          "note_ar": "في تَرْمِيهِم بِحِجَارَةٍ تأتي الباء بعد الميم الساكنة. استمع إلى الإخفاء الشفوي."
         }
       ],
       "cards": [
@@ -122,6 +128,14 @@
           "note": "Meem + ب."
         }
       ],
+      "showcase": [
+        {
+          "ref": "105:4",
+          "all": true,
+          "note": "Focus on the join from تَرْمِيهِم to بِحِجَارَةٍ. The meem is hidden with ghunnah before the ba.",
+          "note_ar": "ركز على وصل تَرْمِيهِم بِحِجَارَةٍ. تخفى الميم مع الغنة قبل الباء."
+        }
+      ],
       "cards": [
         {
           "q": "How should the lips be for Ikhfa Shafawi?",
@@ -186,6 +200,14 @@
           "ref": "70:27",
           "at": "هم من",
           "note": "Meem + م."
+        }
+      ],
+      "showcase": [
+        {
+          "ref": "37:24",
+          "all": true,
+          "note": "In إِنَّهُم مَّسْئُولُونَ the two meems merge into one doubled meem with ghunnah.",
+          "note_ar": "في إِنَّهُم مَّسْئُولُونَ تدغم الميم الساكنة في الميم التالية مع الغنة."
         }
       ],
       "cards": [
@@ -254,6 +276,14 @@
           "ref": "68:36",
           "at": "لكم كيف",
           "note": "Meem + ك."
+        }
+      ],
+      "showcase": [
+        {
+          "ref": "109:6",
+          "all": true,
+          "note": "Keep the meem at the end of لَكُمْ clear before the dal in دِينُكُمْ.",
+          "note_ar": "أظهر ميم لَكُمْ الساكنة قبل دال دِينُكُمْ."
         }
       ],
       "cards": [

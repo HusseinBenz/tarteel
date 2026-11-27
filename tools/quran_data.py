@@ -416,3 +416,28 @@ def fragment(key: str, first: int, last: int, colored: bool = True) -> dict:
         "gloss": " · ".join(g for g in glosses if g),
         "timing": clip_timing(key, first, last),
     }
+
+
+def verse_pair(key: str, next_key: str) -> dict:
+    """Join two complete verses, keeping their pause and timing offsets."""
+    first = fragment(key, 1, word_count(key))
+    second = fragment(next_key, 1, word_count(next_key))
+    a, b = first["timing"], second["timing"]
+    markup = first["markup"].copy()
+    markup[-1] += " ۝"
+    markup.extend(second["markup"])
+    return {
+        **first,
+        "ayah_end": second["ayah"],
+        "words": [1, len(markup)],
+        "markup": markup,
+        "html": render(markup),
+        "plain": " ".join(plain(w) for w in markup),
+        "plain_q": f"{first['plain_q']} {second['plain_q']}",
+        "classes": sorted(set(first["classes"]) | set(second["classes"])),
+        "gloss": f"{first['gloss']} · {second['gloss']}",
+        "timing": {
+            "dur": a["dur"] + b["dur"],
+            "words": a["words"] + [[s + a["dur"], e + a["dur"]] for s, e in b["words"]],
+        },
+    }

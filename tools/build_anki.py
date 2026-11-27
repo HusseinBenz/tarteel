@@ -24,7 +24,6 @@ import shutil
 
 import genanki
 
-import build_site
 import quran_data as q
 
 ROOT = q.ROOT
@@ -185,8 +184,13 @@ def build() -> None:
         return f"[sound:{fname}]"
 
     def label(f: dict) -> str:
-        return (f'Surah {esc(f["surah_name"])} <span class="sar">{esc(f["surah_arabic"])}</span> · Verse {f["ayah"]}'
-                f'<span class="tag">{f["surah"]}:{f["ayah"]}</span>'
+        ayahs = str(f["ayah"])
+        title = "Verse"
+        if "ayah_end" in f:
+            ayahs += f"–{f['ayah_end']}"
+            title = "Verses"
+        return (f'Surah {esc(f["surah_name"])} <span class="sar">{esc(f["surah_arabic"])}</span> · {title} {ayahs}'
+                f'<span class="tag">{f["surah"]}:{ayahs}</span>'
                 + ('' if f["whole_verse"] else '<span class="tag">part of the verse</span>')
                 + (f'<span class="tag">Mushaf p. {f["page"]}</span>' if f.get("page") else ""))
 
@@ -211,25 +215,19 @@ def build() -> None:
             d = deck(dname, L["summary"])
             level_decks[lv["level"]].append(dname)
             tags = ["tarteel", f"level{lv['level']}", lid]
-            by_frag: dict[str, dict] = {}
             for cid in L["cards"]:
                 c = cards_by_id[cid]
                 if c["t"] == "c":
                     d.add_note(genanki.Note(model=concept, guid=genanki.guid_for(cid), tags=tags + ["concept"],
                                             fields=[cid, rich(c["q"]), rich(c["a"]), esc(L["title"])]))
                     counts["concept"] += 1
-                elif c["t"] == "r":
-                    by_frag[c["f"]] = {"r": c}
-                elif c["t"] == "i":
-                    by_frag.setdefault(c["f"], {})["i"] = c
             for ex in L["examples"]:
                 f = frags[ex["f"]]
-                pair = by_frag[ex["f"]]
-                ident = pair.get("i")
+                ident = cards_by_id[ex["i"]] if "i" in ex else None
                 options = " · ".join(esc(lessons[o]["title"]) for o in ident["opts"]) if ident else ""
                 d.add_note(genanki.Note(
-                    model=recite, guid=genanki.guid_for(pair["r"]["id"]), tags=tags + ["recite"] + (["identify"] if ident else []),
-                    fields=[pair["r"]["id"], f["html"], ident["m"] if ident else "", label(f), esc(f["gloss"]), sound(ex["f"], dname),
+                    model=recite, guid=genanki.guid_for(ex["r"]), tags=tags + ["recite"] + (["identify"] if ident else []),
+                    fields=[ex["r"], f["html"], ident["m"] if ident else "", label(f), esc(f["gloss"]), sound(ex["f"], dname),
                             chips(f["classes"]), rich(ex["note"]), esc(L["title"]),
                             esc(ident["prompt"]) if ident else "", options, esc(L["title"]), rich(L["summary"])]))
                 counts["recite"] += 1
@@ -285,17 +283,6 @@ def build() -> None:
     for lv in m["levels"]:
         downloads.append({"title": f"Level {lv['level']} · {lv['title']}", **write(f"Tarteel-Level-{lv['level']}-{lv['slug']}.apkg", level_decks[lv["level"]])})
     downloads.append({"title": "Rule Symbols & Color Key", **write("Tarteel-Rule-Symbols.apkg", sym_decks)})
-
-    # publish next to the website too
-    dl = SITE / "downloads"
-    if dl.exists():
-        shutil.rmtree(dl)
-    dl.mkdir(parents=True)
-    for d_ in downloads:
-        shutil.copyfile(DIST / d_["file"], dl / d_["file"])
-    pub = [{"title": d_["title"], "file": d_["file"], "size": d_["size"]} for d_ in downloads]
-    (SITE / "data" / "downloads.js").write_text("window.TARTEEL.downloads=" + json.dumps(pub, ensure_ascii=False) + ";\n", "utf8")
-    build_site.stamp_assets()  # downloads.js just changed
 
     total_cards = counts["recite"] + counts["identify"] + counts["concept"] + counts["symbol"] * 2 + counts["color"] * 2
     notes = counts["recite"] + counts["concept"] + counts["symbol"] + counts["color"]

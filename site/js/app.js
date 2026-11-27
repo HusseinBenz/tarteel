@@ -42,12 +42,6 @@
   function useLanguage() {
     I18n.use(language);
     D = language === 'ar' ? window.TARTEEL_AR : window.TARTEEL;
-    if (language === 'ar' && !D.downloads) {
-      D.downloads = (window.TARTEEL.downloads || []).map(function (item) {
-        var level = item.file.match(/Level-(\d+)/);
-        return Object.assign({}, item, { title: level ? 'المستوى ' + level[1] + ' · ' + D.levels[+level[1]].title + ' (Anki بالإنجليزية)' : I18n.text(item.title) });
-      });
-    }
     document.documentElement.lang = language;
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
     legend = {}; D.legend.forEach(function (c) { legend[c.id] = c; });
@@ -181,8 +175,9 @@
 
   // ---------------------------------------------------------------- shared renderers
   function labelHTML(f) {
+    var ayahs = f.ayah + (f.ayah_end ? '–' + f.ayah_end : '');
     return '<span class="label"><span>Surah ' + esc(f.surah_name) + '</span><span class="surah-ar" lang="ar">' + esc(f.surah_arabic) + '</span>' +
-      '<span>· Verse ' + f.ayah + '</span><span class="tag">' + f.surah + ':' + f.ayah + '</span>' +
+      '<span>· ' + (f.ayah_end ? 'Verses ' : 'Verse ') + ayahs + '</span><span class="tag">' + f.surah + ':' + ayahs + '</span>' +
       (f.whole_verse ? '' : '<span class="tag">part of the verse</span>') +
       (f.page ? '<span class="tag">Mushaf p. ' + f.page + '</span>' : '') + '</span>';
   }
@@ -192,7 +187,8 @@
     var tap = opts.play || opts.tap;
     return '<div class="verse' + (tap ? ' can-tap' : '') + '" data-frag="' + esc(f.id) + '"><div class="ar ' + (opts.size || '') + '" lang="ar" dir="rtl">' + A.words(html || f.html, f.timing ? f.timing.words.length : null) + '</div>' +
       '<div class="verse-foot">' + labelHTML(f) + (opts.play ? '<span class="verse-actions">' + playBtn(f, false, opts.echo) + '</span>' : '') + '</div>' +
-      (opts.gloss && f.gloss ? '<div class="gloss">' + esc(f.gloss) + '</div>' : '') + '</div>';
+      (opts.gloss && f.gloss ? '<div class="gloss">' + esc(f.gloss) + '</div>' : '') +
+      (opts.note ? '<div class="note">' + rich(opts.note) + '</div>' : '') + '</div>';
   }
   function chipFor(id) {
     var c = legend[id]; if (!c) return '';
@@ -202,7 +198,7 @@
   function lessonLink(id, text) { var l = D.lessons[id]; return '<a href="#/lesson/' + id + '">' + esc(text || l.title) + '</a>'; }
   function exampleNote(card) {
     var l = D.lessons[card.lesson]; if (!l) return '';
-    var e = l.examples.filter(function (x) { return x.f === card.f; })[0];
+    var e = l.examples.filter(function (x) { return x[card.t] === card.id; })[0];
     return e && e.note ? '<div class="note">' + rich(e.note) + '</div>' : '';
   }
   function progressBar(p) { return '<div class="progress" role="progressbar" aria-label="Review progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(p * 100) + '"><i style="width:' + Math.round(p * 100) + '%"></i></div>'; }
@@ -284,15 +280,8 @@
       }).join('') + '</ol>') +
       '<div class="section-head"><div class="eyebrow">Two ways to learn</div><h2>Choose how you like to learn</h2></div><div class="paths">' +
       '<a class="path-card" href="#/path"><span class="index">01</span><h3>Guided path</h3><p>Levels 0 to ' + (D.levels.length - 1) + ', in order. Each lesson shows the rule, what it means, examples, then flashcards.</p><span class="go">Follow the path ↗</span></a>' +
-      '<a class="path-card" href="#/practice"><span class="index">02</span><h3>Repetitive practice</h3><p>Jump straight into flashcards. A fragment of a verse appears: recite it, flip, press play, and compare.</p><span class="go">Open the decks ↗</span></a></div>' +
-      '<div class="section-head"><div class="eyebrow">Color key</div><h2>The colors you will learn</h2></div><div class="legend-strip">' + strip + '</div><p class="small muted" style="margin-top:var(--s-3)"><a href="#/colors">See the whole color key</a></p>' +
-      '<div class="section-head"><div class="eyebrow">Anki</div><h2>Take it with you</h2></div><div class="card stack"><p>The same course is available as Anki decks: ' + (D.meta.counts.cards + D.meta.counts.symbol + D.meta.counts.color) + ' cards with audio, organized into one deck per rule.</p><div class="row" id="dl-row"></div></div>';
-    fillDownloads($('#dl-row'));
-  }
-  function fillDownloads(el) {
-    var items = (D.downloads || []);
-    if (!items.length) { el.innerHTML = '<span class="muted small">Anki decks are in the project’s <code>dist/anki</code> folder.</span>'; return; }
-    el.innerHTML = items.map(function (d, i) { return '<a class="btn ' + (i ? 'soft' : '') + '" href="downloads/' + esc(d.file) + '" download>↓ ' + esc(d.title) + ' <small>(' + esc(d.size) + ')</small></a>'; }).join('');
+      '<a class="path-card" href="#/practice"><span class="index">02</span><h3>Repetitive practice</h3><p>Jump straight into flashcards. A fragment of a verse appears: recite it, flip, press play, and compare.</p><span class="go">Start reviewing ↗</span></a></div>' +
+      '<div class="section-head"><div class="eyebrow">Color key</div><h2>The colors you will learn</h2></div><div class="legend-strip">' + strip + '</div><p class="small muted" style="margin-top:var(--s-3)"><a href="#/colors">See the whole color key</a></p>';
   }
 
   // ----- path
@@ -349,6 +338,13 @@
 
   // ----- lesson
   var STEPS = [['learn', '1 · Meet the rule'], ['see', '2 · See examples'], ['try', '3 · Try it']];
+  function exampleGroup(examples) {
+    return '<div class="example-group">' +
+      (examples.length > 1 ? '<div class="example-controls"><button type="button" class="btn soft act" data-playall data-idle="Play all" aria-pressed="false">' + ICON.list + '<span class="t">Play all</span></button></div>' : '') +
+      '<div class="examples">' + examples.map(function (e) {
+        return '<article class="example">' + verseBox(D.frags[e.f], null, { play: true, echo: true, gloss: true, note: e.note }) + '</article>';
+      }).join('') + '</div></div>';
+  }
   function viewLesson(id, step) {
     var l = D.lessons[id]; if (!l) return viewPath();
     step = STEPS.some(function (s) { return s[0] === step; }) ? step : 'learn';
@@ -368,7 +364,7 @@
         (l.colors && l.colors.length === 0 && l.level > 0 && l.level < 6 && l.id !== 'ra-rules' ? '<p class="small muted" style="margin:0">This rule has no color in the Mushaf: you spot it by its letters.</p>' : '') + '</div>';
       // Sound and sight together: the first example plays right beside the explanation.
       var first = l.examples[0] || l.showcase[0];
-      if (first) body += '<div class="card stack hear" style="margin-top:1rem"><h2>Hear it first</h2>' + verseBox(D.frags[first.f], null, { play: true, echo: true, gloss: true }) + (first.note ? '<div class="note">' + rich(first.note) + '</div>' : '') + '</div>';
+      if (first) body += '<div class="card stack hear" style="margin-top:1rem"><h2>Hear it first</h2>' + verseBox(D.frags[first.f], null, { play: true, echo: true, gloss: true, note: first.note }) + '</div>';
       body += '<div class="card stack" style="margin-top:1rem"><h2>How it works</h2>' + l.explain.map(function (p) { return '<p>' + rich(p) + '</p>'; }).join('') + '</div>';
       var facts = '';
       if (l.letters) facts += '<div class="fact"><h3>' + esc(l.letters_label || 'Letters') + '</h3><div class="letters" lang="ar">' + esc(l.letters) + '</div></div>';
@@ -381,14 +377,13 @@
       if (l.mistakes.length) lists += '<div class="fact"><h3>Common slips</h3><ul class="list">' + l.mistakes.map(function (x) { return '<li>' + rich(x) + '</li>'; }).join('') + '</ul></div>';
       if (lists) body += '<div class="facts" style="margin-top:1rem">' + lists + '</div>';
     } else if (step === 'see') {
-      var exs = l.examples.concat(l.showcase);
-      body += '<div class="see-bar"><p class="muted">Read each fragment aloud first. Then press Listen to hear the reciter. <span class="tap-hint">Tap any word to hear it on its own.</span></p>' +
-        (exs.length > 1 ? '<button type="button" class="btn soft act" id="play-all" data-playall data-idle="Play all" aria-pressed="false">' + ICON.list + '<span class="t">Play all</span></button>' : '') + '</div>';
-      if (!exs.length) body += '<div class="card">No examples for this lesson. Head to the next step.</div>';
-      body += '<div class="examples">' + exs.map(function (e) {
-        var f = D.frags[e.f];
-        return '<div class="example">' + verseBox(f, null, { play: true, echo: true, gloss: true }) + (e.note ? '<div class="note">' + rich(e.note) + '</div>' : '') + '</div>';
-      }).join('') + '</div>';
+      var main = l.examples.length ? l.examples : l.showcase;
+      var more = l.examples.length ? l.showcase : [];
+      if (main.length) {
+        body += '<section class="lesson-examples" aria-labelledby="example-heading"><h2 id="example-heading">' + (more.length ? 'Core examples' : 'Recitation examples') + '</h2>' +
+          '<p class="muted">Read each fragment aloud first. Then press Listen to hear the reciter. <span class="tap-hint">Tap any word to hear it on its own.</span></p>' + exampleGroup(main) + '</section>';
+        if (more.length) body += '<details class="example-extra"><summary>' + esc(Tx('More examples ({n})', { n: more.length })) + '</summary>' + exampleGroup(more) + '</details>';
+      } else body += '<div class="card">No examples for this lesson. Head to the next step.</div>';
       if (l.practice_link) body += '<p style="margin-top:1rem"><a class="btn" href="#/symbols">Open the Symbols page</a></p>';
     } else {
       body += '<div id="lesson-session"></div>';
@@ -400,8 +395,13 @@
       (si < order.length - 1 ? '<a class="btn big" href="#/lesson/' + id + '/' + order[si + 1] + '">Next →</a>' : '<span></span>') + '</div>';
     app.innerHTML = head + body + (step === 'try' ? '' : nav);
 
-    var all = $('#play-all');
-    if (all) all.addEventListener('click', function () { A.playAll(all, $$('.examples .play', app)); });
+    $$('[data-playall]', app).forEach(function (btn) {
+      btn.addEventListener('click', function () { A.playAll(btn, $$('.play', btn.closest('.example-group'))); });
+    });
+    var extra = $('.example-extra', app);
+    if (extra) extra.addEventListener('toggle', function () {
+      if (!extra.open && $('.is-playing, .is-turn, [aria-pressed="true"]', extra)) A.stop();
+    });
 
     if (step === 'try') {
       var ids = l.cards.filter(function (cid) { return S.settings.types[cardById[cid].t]; });
@@ -411,7 +411,7 @@
           root.innerHTML = '<div class="card"><p>No cards match your filters. Enable card types to practice this lesson.</p><a class="btn" href="#/practice">Settings</a></div>';
           return;
         }
-        root.innerHTML = '<div class="card center stack"><p>This lesson has no flashcards' + (l.practice_link ? ', but the Symbols deck covers it.' : '.') + '</p>' + (l.practice_link ? '<a class="btn" href="#/practice/symbols-stop-signs">Practice stop signs</a>' : '') + '</div>';
+        root.innerHTML = '<div class="card center stack"><p>This lesson has no flashcards.</p>' + (l.practice_link ? '<a class="btn" href="#/practice/symbols-stop-signs">Practice stop signs</a>' : '') + '</div>';
         finishLesson(id, root, next);
       } else {
         cleanup = startSession(root, ids, {
@@ -433,23 +433,11 @@
   }
 
   // ----- practice hub
-  function deckCard(d) {
-    var ids = allowedIds(d), st = countStates(ids);
-    if (!ids.length) return '';
-    return '<a class="deck" href="#/practice/' + d.id + '"><h3>' + esc(d.title) + '</h3><span class="counts">' + plural(ids.length, 'card') + (st.due ? ' · ' + st.due + ' due' : '') + (st.new ? ' · ' + st.new + ' new' : '') + '</span>' + meter(learnedIn(ids) / ids.length) + '</a>';
-  }
   function practiceDue() {
     var st = countStates(allowedIds(deckById.all)), goal = S.settings.goal || 20, done = reviewsToday();
     return '<div class="due-card on-dark"><div><b>' + st.due + '</b> due now · <b>' + Math.min(st.new, Math.max(0, S.settings.newPerDay - today().fresh)) + '</b> new for today<br><span class="small muted">' + plural(D.cards.length, 'card') + ' in the whole course</span>' +
       '<div class="today-line"><span class="small">Today’s goal</span>' + meter(done / goal) + '<span class="small count">' + done + '/' + goal + '</span></div></div>' +
       '<a class="btn big" href="#/practice/all">Review now</a></div>';
-  }
-  function practiceDecks() {
-    return '<h2>By level</h2><div class="grid">' + D.decks.filter(function (d) { return d.kind === 'level'; }).map(function (d) { return deckCard(d); }).join('') + '</div>' +
-      '<h2 style="margin-top:1.5rem">Rule symbols and colors</h2><div class="grid">' + D.decks.filter(function (d) { return d.kind === 'symbols'; }).map(function (d) { return deckCard(d); }).join('') + '</div>' +
-      '<details class="more"><summary>One deck per lesson</summary>' + D.levels.map(function (lv) {
-        return '<h3 style="margin-top:1rem">Level ' + lv.level + ': ' + esc(lv.title) + '</h3><div class="grid">' + lv.lessons.map(function (id) { var d = deckById['lesson-' + id]; return d ? deckCard(d) : ''; }).join('') + '</div>';
-      }).join('') + '</details>';
   }
   function viewPractice() {
     setNav('practice'); setTitle('Flashcards');
@@ -463,8 +451,7 @@
       row('Order', '<button class="toggle" type="button" data-mode="smart">Smart review</button><button class="toggle" type="button" data-mode="free">Free practice (shuffle)</button>') +
       row('Audio', '<button class="toggle" type="button" data-autoplay>Autoplay audio after flipping</button>') +
       row('New cards per day', pick('new', [5, 12, 20])) +
-      row('Daily goal', pick('goal', [10, 20, 40])) + '</div>' +
-      '<div id="practice-decks" aria-live="off">' + practiceDecks() + '</div>';
+      row('Daily goal', pick('goal', [10, 20, 40])) + '</div>';
     var settings = $('#practice-settings');
     function syncToggles() {
       $$('.toggle', settings).forEach(function (b) {
@@ -485,16 +472,11 @@
       else S.settings.autoplay = !S.settings.autoplay;
       saveState();
       syncToggles();
-      var due = $('#practice-due');
-      if (d.new || d.goal) { due.innerHTML = practiceDue(); I18n.localize(due); }
-      if (!d.type) return;
-      // Only card types change the counts. The buttons stay in place, so focus and scroll do too.
-      var decks = $('#practice-decks'), open = $('details.more', decks).open;
-      due.innerHTML = practiceDue();
-      decks.innerHTML = practiceDecks();
-      $('details.more', decks).open = open;
-      I18n.localize(due);
-      I18n.localize(decks);
+      if (d.type || d.new || d.goal) {
+        var due = $('#practice-due');
+        due.innerHTML = practiceDue();
+        I18n.localize(due);
+      }
     });
   }
   function viewDeck(id) {
@@ -507,8 +489,8 @@
     var opts = { title: d.title, exitHref: '#/practice', more: function () { return S.settings.mode === 'free' ? [] : buildQueue(d, {}); } };
     if (!ids.length) {
       var total = allowedIds(d).length;
-      root.innerHTML = '<div class="done-screen card">' + mascot('Noor', true) + '<h2>' + (total ? 'All caught up!' : 'No cards selected') + '</h2><p>' + (total ? 'Nothing is due in this deck right now. You can practice everything anyway.' : 'Turn some card types back on in the settings.') + '</p><div class="row" style="justify-content:center">' +
-        (total ? '<button class="btn" id="practice-all" type="button">Practice all ' + total + ' cards</button>' : '') + '<a class="btn soft" href="#/practice">Back to decks</a></div></div>';
+      root.innerHTML = '<div class="done-screen card">' + mascot('Noor', true) + '<h2>' + (total ? 'All caught up!' : 'No cards selected') + '</h2><p>' + (total ? 'You can practice these cards again at any time.' : 'Turn some card types back on in the settings.') + '</p><div class="row" style="justify-content:center">' +
+        (total ? '<button class="btn" id="practice-all" type="button">Practice all ' + total + ' cards</button>' : '') + '<a class="btn soft" href="#/practice">Back to review</a></div></div>';
       var b = $('#practice-all'); if (b) b.onclick = function () { cleanup = startSession(root, shuffle(allowedIds(d)), { title: d.title, exitHref: '#/practice' }); };
       return;
     }
@@ -545,7 +527,7 @@
         '<div class="summary"><div class="stat"><b>' + firstTry + '%</b><span>Right first time</span></div><div class="stat"><b>' + reviewsToday() + '/' + goal + '</b><span>Today’s goal</span></div><div class="stat"><b>' + streak() + '</b><span>Day streak</span></div></div>' +
         '<div class="row" style="justify-content:center">' +
         (more.length ? '<button class="btn big" type="button" data-act="more">' + esc(Tx('Continue with {n} more', { n: more.length })) + '</button>' : '') +
-        (opts.onFinish ? '' : '<a class="btn' + (more.length ? ' soft' : ' big') + '" href="#/practice">More decks</a>') +
+        (opts.onFinish ? '' : '<a class="btn' + (more.length ? ' soft' : ' big') + '" href="#/practice">Back to review</a>') +
         '<button class="btn soft" type="button" data-act="again-session">Practice again</button></div></div>';
       if (opts.onFinish) opts.onFinish();
       I18n.localize(root);
@@ -740,16 +722,14 @@
   function viewAbout() {
     setNav(''); setTitle('About');
     var offline = 'caches' in window && navigator.serviceWorker && navigator.serviceWorker.controller;
-    app.innerHTML = '<h1>About Tarteel</h1><div class="card stack"><p>Tarteel (<span class="ar-inline" lang="ar">ترتيل</span>) means reciting the Quran slowly, clearly and in order. This project is a free study aid for learning tajweed: a step-by-step course, flashcards with audio, and the same content as Anki decks.</p>' +
+    app.innerHTML = '<h1>About Tarteel</h1><div class="card stack"><p>Tarteel (<span class="ar-inline" lang="ar">ترتيل</span>) means reciting the Quran slowly, clearly and in order. Learn tajweed through guided lessons, recitation examples, and flashcards.</p>' +
       '<p><b>Please learn with a teacher.</b> Tajweed is learned by listening and reciting back to someone qualified. Use this as practice between lessons, not as a replacement.</p>' +
       '<h2>How Tarteel teaches</h2><ul class="list">' + TEACHING.map(function (t) { return '<li><b>' + t[0] + '</b> ' + t[1] + '</li>'; }).join('') + '</ul>' +
       '<h2>Counts and lengths</h2><p>Lengths of madd follow the common teaching for Hafs ʿan ʿĀṣim (Shāṭibiyyah): natural 2, connected and separated 4 to 5, necessary 6, and 2, 4 or 6 on stopping. If your teacher uses a different length, follow your teacher.</p>' +
       '<h2>Your progress</h2><p>Progress is saved only in this browser. Export a backup to keep it safe or to move it to another device.</p>' +
       '<div class="row"><button class="btn soft" type="button" id="backup-export">Export backup</button><button class="btn soft" type="button" id="backup-import">Import backup</button><input type="file" id="backup-file" accept="application/json,.json" hidden></div>' +
       (offline ? '<h2>Use offline</h2><p>Save every recitation clip on this device, so the whole course works without a connection.</p><div class="row"><button class="btn soft" type="button" id="offline-save">Save audio for offline use</button><span class="small muted" id="offline-status" role="status"></span></div>' : '') +
-      '<h2>Credits</h2><ul class="list"><li>Quran text, KFGQPC Uthmanic Hafs font © King Fahd Glorious Quran Printing Complex, used unmodified under its free-use license.</li><li>Tajweed annotation, word timings and word-by-word meanings via the Quran.com API.</li><li>Recitation: Mahmoud Khalil Al-Husary (Murattal), via EveryAyah.com.</li><li>Interface fonts: IBM Plex Sans Arabic, DM Sans and DM Mono (SIL Open Font License).</li><li>Natural-madd coloring on unmarked letters is added by this project.</li></ul>' +
-      '<h2>Anki decks</h2><div class="row" id="dl-row"></div></div>';
-    fillDownloads($('#dl-row'));
+      '<h2>Credits</h2><ul class="list"><li>Quran text, KFGQPC Uthmanic Hafs font © King Fahd Glorious Quran Printing Complex, used unmodified under its free-use license.</li><li>Tajweed annotation, word timings and word-by-word meanings via the Quran.com API.</li><li>Recitation: Mahmoud Khalil Al-Husary (Murattal), via EveryAyah.com.</li><li>Interface fonts: IBM Plex Sans Arabic, DM Sans and DM Mono (SIL Open Font License).</li><li>Natural-madd coloring on unmarked letters is added by this project.</li></ul></div>';
     $('#backup-export').onclick = function () {
       var blob = new Blob([JSON.stringify({ app: 'tarteel', version: 1, exported: new Date().toISOString(), state: S }, null, 1)], { type: 'application/json' });
       var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'tarteel-backup-' + dayKey() + '.json';
@@ -881,6 +861,7 @@
     try { history.replaceState(history.state, '', url.href); } catch (e) { location.href = url.href; return; }
     var session = cleanup && cleanup.snapshot ? cleanup.snapshot() : null;
     var symbol = $('.sym[aria-pressed="true"]'), symbolId = symbol && symbol.dataset.sym, y = window.scrollY;
+    var showMoreExamples = !!$('.example-extra[open]', app);
     language = next;
     useLanguage();
     localizeChrome();
@@ -888,6 +869,7 @@
     route();
     resume = null;
     if (symbolId) { var again = $('.sym[data-sym="' + symbolId + '"]'); if (again) again.click(); }
+    if (showMoreExamples) $('.example-extra', app).open = true;
     window.scrollTo(0, y);
     languageButton.focus({ preventScroll: true });
   }

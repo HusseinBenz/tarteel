@@ -60,6 +60,14 @@
           "note": "فَصَلِّ: ص is heavy."
         }
       ],
+      "showcase": [
+        {
+          "ref": "104:4",
+          "all": true,
+          "note": "Keep the ط full and heavy in ٱلْحُطَمَةِ.",
+          "note_ar": "فخم الطاء في ٱلْحُطَمَةِ."
+        }
+      ],
       "cards": [
         {
           "q": "Name the seven heavy letters.",
@@ -120,7 +128,16 @@
         {
           "ref": "24:37",
           "at": "رجال",
+          "context": [1, 4],
           "note": "رِجَالٌ: ra with kasrah, light."
+        }
+      ],
+      "showcase": [
+        {
+          "ref": "110:1",
+          "all": true,
+          "note": "The ra in نَصْرُ has dammah, so it sounds heavy.",
+          "note_ar": "الراء في نَصْرُ مضمومة، ولذلك تفخم."
         }
       ],
       "cards": [
@@ -186,6 +203,17 @@
           "note": "نَصْرُ ٱللَّهِ: after a dammah, heavy lam."
         }
       ],
+      "showcase": [
+        {
+          "ref": "110:2",
+          "words": [
+            4,
+            7
+          ],
+          "note": "The kasrah at the end of دِينِ makes the lam in ٱللَّهِ light.",
+          "note_ar": "ترقق لام لفظ الجلالة في دِينِ ٱللَّهِ بسبب الكسرة قبلها."
+        }
+      ],
       "cards": [
         {
           "q": "When is the lam of Allah heavy?",
@@ -223,6 +251,7 @@
         {
           "ref": "1:7",
           "at": "انعمت",
+          "context": [1, 4],
           "note": "ع from the middle of the throat."
         },
         {
@@ -234,6 +263,12 @@
           "ref": "111:1",
           "at": "تبت",
           "note": "ب from the lips, ت from the tongue tip."
+        },
+        {
+          "ref": "113:1",
+          "all": true,
+          "note": "Compare the qaf and fa in ٱلْفَلَقِ. Qaf uses the back of the tongue and fa uses the lower lip.",
+          "note_ar": "قارن مخرجي القاف والفاء في ٱلْفَلَقِ. القاف من أقصى اللسان، والفاء من الشفة السفلى مع أطراف الثنايا العليا."
         }
       ],
       "cards": [

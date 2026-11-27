@@ -50,6 +50,12 @@
           "ref": "67:1",
           "at": "شيء قدير",
           "note": "Ikhfa: tanween meets ق."
+        },
+        {
+          "ref": "113:3",
+          "all": true,
+          "note": "Compare the hidden noon before ش in وَمِن شَرِّ with the clear tanween before the hamza in غَاسِقٍ إِذَا.",
+          "note_ar": "قارن إخفاء النون قبل الشين في وَمِن شَرِّ بإظهار التنوين قبل الهمزة في غَاسِقٍ إِذَا."
         }
       ],
       "cards": [
@@ -128,6 +134,7 @@
         {
           "ref": "1:7",
           "at": "انعمت",
+          "context": [1, 4],
           "note": "Noon sakinah + ع, inside the same word."
         },
         {
@@ -139,6 +146,14 @@
           "ref": "93:10",
           "at": "تنهر",
           "note": "Noon sakinah + ه, inside the same word."
+        }
+      ],
+      "showcase": [
+        {
+          "ref": "105:3",
+          "all": true,
+          "note": "Keep the tanween clear as طَيْرًا joins the hamza of أَبَابِيلَ.",
+          "note_ar": "أظهر التنوين عند وصل طَيْرًا بهمزة أَبَابِيلَ."
         }
       ],
       "cards": [
@@ -213,6 +228,14 @@
           "note": "Tanween + ي."
         }
       ],
+      "showcase": [
+        {
+          "ref": "111:5",
+          "all": true,
+          "note": "The tanween in حَبْلٌ merges into the meem of مِّن with a nasal sound.",
+          "note_ar": "أدغم تنوين حَبْلٌ في ميم مِّن مع الغنة."
+        }
+      ],
       "cards": [
         {
           "q": "Why are دُنْيَا and بُنْيَـٰن read with a clear noon?",
@@ -281,6 +304,14 @@
           "ref": "67:11",
           "at": "فسحقا لاصحاب",
           "note": "Tanween + ل."
+        }
+      ],
+      "showcase": [
+        {
+          "ref": "107:4",
+          "all": true,
+          "note": "Merge the tanween of فَوَيْلٌ into the doubled lam of لِّلْمُصَلِّينَ without a hum.",
+          "note_ar": "أدغم تنوين فَوَيْلٌ في اللام المشددة من لِّلْمُصَلِّينَ بغير غنة."
         }
       ],
       "cards": [
@@ -357,6 +388,17 @@
           "note": "Noon sakinah + ب."
         }
       ],
+      "showcase": [
+        {
+          "ref": "2:176",
+          "words": [
+            12,
+            14
+          ],
+          "note": "The tiny meem above the tanween in شِقَاقٍ marks iqlab before بَعِيدٍ.",
+          "note_ar": "الميم الصغيرة عند تنوين شِقَاقٍ علامة الإقلاب قبل بَعِيدٍ."
+        }
+      ],
       "cards": [
         {
           "q": "What is the sign of Iqlab in the Mushaf?",
@@ -422,12 +464,27 @@
         {
           "ref": "67:26",
           "at": "عند",
+          "context": [1, 5],
           "note": "Noon sakinah + د, inside the same word."
         },
         {
           "ref": "67:18",
           "at": "من قبلهم",
           "note": "Noon sakinah + ق."
+        }
+      ],
+      "showcase": [
+        {
+          "ref": "107:5",
+          "all": true,
+          "note": "Hide the noon of عَن with a nasal sound before the sad of صَلَاتِهِمْ.",
+          "note_ar": "أخف النون في عَن مع الغنة قبل صاد صَلَاتِهِمْ."
+        },
+        {
+          "ref": "111:3",
+          "all": true,
+          "note": "The tanween of نَارًا takes a nasal sound before the dhal of ذَاتَ.",
+          "note_ar": "أخف تنوين نَارًا مع الغنة قبل ذال ذَاتَ."
         }
       ],
       "cards": [
@@ -494,6 +551,14 @@
           "ref": "114:1",
           "all": true,
           "note": "An-naas: a doubled noon."
+        }
+      ],
+      "showcase": [
+        {
+          "ref": "111:4",
+          "all": true,
+          "note": "Listen to the nasal sound on the doubled meem in حَمَّالَةَ.",
+          "note_ar": "استمع إلى غنة الميم المشددة في حَمَّالَةَ."
         }
       ],
       "cards": [

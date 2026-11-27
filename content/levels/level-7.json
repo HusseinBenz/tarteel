@@ -236,10 +236,10 @@
       "title": "Surah Al-'Asr",
       "arabic": "سورة العصر",
       "meaning": "The Declining Day · 3 verses",
-      "summary": "Read Surah Al-'Asr one verse at a time and spot every color you have learned.",
+      "summary": "Read Surah Al-'Asr in order and spot every color you have learned.",
       "explain": [
         "Ikhfa in ٱلْإِنسَـٰنَ, silent alifs in ءَامَنُوا۟ وَعَمِلُوا۟, and the strong rhythm of a short surah.",
-        "Take each verse in turn: look, say it aloud, then reveal the card and listen. Repeat until it flows."
+        "The opening verse is one word. Read it with the second verse, then listen for the pause between them."
       ],
       "colors": [],
       "identify": null,
@@ -254,7 +254,8 @@
       "examples": [
         {
           "ref": "103:1",
-          "all": true
+          "all": true,
+          "with_next": true
         },
         {
           "ref": "103:2",

@@ -41,6 +41,12 @@
           "ref": "1:7",
           "at": "ولا الضالين",
           "note": "ٱلضَّآلِّينَ has the necessary madd: 6 counts."
+        },
+        {
+          "ref": "106:2",
+          "all": true,
+          "note": "Compare the connected madd in ٱلشِّتَآءِ with the leen at the stop on ٱلصَّيْفِ.",
+          "note_ar": "قارن المد المتصل في ٱلشِّتَآءِ بمد اللين عند الوقف على ٱلصَّيْفِ."
         }
       ],
       "cards": [
@@ -98,8 +104,9 @@
           "note": "إِذَا (alif) and زِلْزَالَهَا (alif)."
         },
         {
-          "ref": "101:1",
+          "ref": "101:2",
           "all": true,
+          "card_key": "101001_001-001",
           "note": "ٱلْقَارِعَةُ: alif."
         },
         {
@@ -116,6 +123,14 @@
           "ref": "2:2",
           "at": "ذلك الكتاب",
           "note": "ذَٲلِكَ and ٱلْكِتَـٰبُ: dagger alifs."
+        }
+      ],
+      "showcase": [
+        {
+          "ref": "107:7",
+          "all": true,
+          "note": "Give the waw in يَمْنَعُونَ two counts as you continue into the next word.",
+          "note_ar": "مد الواو في يَمْنَعُونَ حركتين عند وصلها بالكلمة التالية."
         }
       ],
       "cards": [
@@ -189,7 +204,16 @@
         {
           "ref": "74:37",
           "at": "شاء",
+          "context": [1, 3],
           "note": "شَآءَ: alif + hamza."
+        }
+      ],
+      "showcase": [
+        {
+          "ref": "107:6",
+          "all": true,
+          "note": "In يُرَآءُونَ the hamza follows the long alif inside the same word.",
+          "note_ar": "في يُرَآءُونَ تقع الهمزة بعد ألف المد في الكلمة نفسها."
         }
       ],
       "cards": [
@@ -261,6 +285,14 @@
           "note": "إِذَآ + أُلْقُواْ."
         }
       ],
+      "showcase": [
+        {
+          "ref": "109:2",
+          "all": true,
+          "note": "Stretch the end of لَآ before the hamza at the start of أَعْبُدُ.",
+          "note_ar": "مد الألف في آخر لَآ قبل همزة أَعْبُدُ في أول الكلمة التالية."
+        }
+      ],
       "cards": [
         {
           "q": "What is the difference between connected (muttasil) and separated (munfasil) madd?",
@@ -325,6 +357,14 @@
           "ref": "105:1",
           "at": "باصحاب الفيل",
           "note": "Stop on ٱلْفِيلِ."
+        }
+      ],
+      "showcase": [
+        {
+          "ref": "109:6",
+          "all": true,
+          "note": "At the stop on دِينِ, the final noon becomes still. Listen to the length on the ya before it.",
+          "note_ar": "عند الوقف على دِينِ تسكن النون الأخيرة. استمع إلى مد الياء قبلها."
         }
       ],
       "cards": [
@@ -431,17 +471,27 @@
         {
           "ref": "103:3",
           "at": "امنوا",
+          "context": [1, 5],
           "note": "ءَامَنُواْ: hamza, then alif."
         },
         {
           "ref": "106:4",
           "at": "وامنهم",
+          "context": [5, 7],
           "note": "وَءَامَنَهُم: hamza, then alif."
         },
         {
           "ref": "98:4",
           "at": "اوتوا الكتاب",
           "note": "أُوتُواْ: hamza, then waw."
+        }
+      ],
+      "showcase": [
+        {
+          "ref": "106:1",
+          "all": true,
+          "note": "In لِإِيلَافِ the hamza comes before the long ya. Give that ya two counts.",
+          "note_ar": "في لِإِيلَافِ تسبق الهمزة ياء المد. مد الياء حركتين."
         }
       ],
       "cards": [
@@ -489,8 +539,9 @@
           "note": "ٱلضَّآلِّينَ: alif then a doubled lam."
         },
         {
-          "ref": "69:1",
+          "ref": "69:3",
           "all": true,
+          "card_key": "069001_001-001",
           "note": "ٱلْحَآقَّةُ: alif then a doubled qaf."
         },
         {
@@ -504,9 +555,18 @@
           "note": "ٱلطَّآمَّةُ: alif then a doubled meem."
         },
         {
-          "ref": "2:1",
+          "ref": "50:1",
           "all": true,
-          "note": "الٓمٓ: 6 counts on the lam and meem."
+          "card_key": "002001_001-001",
+          "note": "قٓ: hold the long aa in the opening letter Qaf for 6 counts."
+        }
+      ],
+      "showcase": [
+        {
+          "ref": "68:1",
+          "all": true,
+          "note": "Hold the long vowel in the opening letter نٓ for six counts before reading the rest of the verse.",
+          "note_ar": "مد حرف نٓ في أول السورة ست حركات، ثم تابع تلاوة الآية."
         }
       ],
       "cards": [
@@ -579,6 +639,14 @@
           "ref": "69:37",
           "at": "يأكله الا",
           "note": "يَأْكُلُهُۥٓ إِلَّا: silah kubra, 4 to 5 counts."
+        }
+      ],
+      "showcase": [
+        {
+          "ref": "111:4",
+          "all": true,
+          "note": "Give the small waw after the pronoun in وَٱمْرَأَتُهُۥ two counts as you connect to حَمَّالَةَ.",
+          "note_ar": "مد صلة هاء الضمير في وَٱمْرَأَتُهُۥ حركتين قبل حاء حَمَّالَةَ."
         }
       ],
       "cards": [

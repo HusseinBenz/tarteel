@@ -55,9 +55,18 @@
           "note": "عَلِيمًا حَكِيمًا: fathatan becomes 'aa' twice."
         },
         {
-          "ref": "101:1",
+          "ref": "101:2",
           "all": true,
+          "card_key": "101001_001-001",
           "note": "ٱلْقَارِعَةُ: the round ta becomes haa. Say 'al-qaari'ah'."
+        }
+      ],
+      "showcase": [
+        {
+          "ref": "113:2",
+          "all": true,
+          "note": "At the stop on خَلَقَ, drop the final vowel and let the qaf bounce.",
+          "note_ar": "عند الوقف على خَلَقَ تسكن القاف وتقلقل."
         }
       ],
       "cards": [
@@ -136,6 +145,12 @@
           "ref": "75:27",
           "all": true,
           "note": "س: pause briefly, no breath."
+        },
+        {
+          "ref": "104:4",
+          "all": true,
+          "note": "The mark after كَلَّا allows a pause, with continuing preferred.",
+          "note_ar": "علامة صِلى بعد كَلَّا تجيز الوقف والوصل أولى."
         }
       ],
       "cards": [],
@@ -194,6 +209,14 @@
           "ref": "112:2",
           "at": "الله الصمد",
           "note": "ٱللَّهُ: start with fathah. Say 'Allah'."
+        }
+      ],
+      "showcase": [
+        {
+          "ref": "107:5",
+          "all": true,
+          "note": "Start ٱلَّذِينَ with a short a at the beginning of the verse.",
+          "note_ar": "ابدأ ٱلَّذِينَ بهمزة وصل مفتوحة في أول الآية."
         }
       ],
       "cards": [

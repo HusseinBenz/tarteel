@@ -30,7 +30,7 @@ def arabic_model(model: dict) -> dict:
         if lesson['identify']:
             lesson['identify'] = 'ما حكم الحروف المحددة في هذا الموضع؟'
         for example in lesson['examples'] + lesson['showcase']:
-            example['note'] = 'تدرب على ' + lesson['arabic'] + ' في هذا الموضع، واستمع إلى أداء القارئ.'
+            example['note'] = example.pop('note_ar', None) or 'تدرب على ' + lesson['arabic'] + ' في هذا الموضع، واستمع إلى أداء القارئ.'
     for card in result['cards']:
         if card['t'] == 'i':
             card['prompt'] = 'ما حكم الحروف المحددة في هذا الموضع؟'
@@ -73,7 +73,11 @@ def arabic_model(model: dict) -> dict:
         # English word glosses are not Quran translations and are omitted in Arabic.
         fragment['gloss'] = ''
         fragment['surah_name'] = fragment['surah_arabic']
-        fragment['label'] = 'سورة ' + fragment['surah_arabic'] + '، الآية ' + str(fragment['ayah'])
+        ayahs = str(fragment['ayah'])
+        if 'ayah_end' in fragment:
+            fragment['label'] = f"سورة {fragment['surah_arabic']}، الآيات {ayahs}–{fragment['ayah_end']}"
+        else:
+            fragment['label'] = f"سورة {fragment['surah_arabic']}، الآية {ayahs}"
     for deck in result['decks']:
         if deck['id'] == 'all':
             deck['title'] = 'جميع البطاقات'

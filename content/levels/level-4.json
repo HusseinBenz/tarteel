@@ -36,6 +36,20 @@
         {"ref": "113:1", "all": true, "note": "ٱلْفَلَقِ: stop on the qaf: major qalqalah."},
         {"ref": "96:1", "all": true, "note": "ٱقْرَأْ: qaf with sukun (minor); خَلَقَ: stop on qaf (major)."}
       ],
+      "showcase": [
+        {
+          "ref": "105:2",
+          "all": true,
+          "note": "Hear the light bounce on the still jim inside يَجْعَلْ.",
+          "note_ar": "استمع إلى القلقلة الخفيفة في الجيم الساكنة من يَجْعَلْ."
+        },
+        {
+          "ref": "108:3",
+          "all": true,
+          "note": "Listen to how the ba in ٱلْأَبْتَرُ bounces lightly before the ta.",
+          "note_ar": "استمع إلى قلقلة الباء الساكنة في ٱلْأَبْتَرُ قبل التاء."
+        }
+      ],
       "cards": [
         {"q": "Which letters have qalqalah?", "a": "ق ط ب ج د (remember: قُطْبُ جَدٍّ)."},
         {"q": "What is the difference between minor and major qalqalah?", "a": "Minor: the sukun is in the middle of a word/phrase. Major: you stop on the letter at the end of a verse; the bounce is strongest."}
@@ -65,8 +79,16 @@
       "examples": [
         {"ref": "91:1", "all": true, "note": "وَٱلشَّمْسِ: the sun letter ش."},
         {"ref": "53:1", "all": true, "note": "وَٱلنَّجْمِ: the sun letter ن."},
-        {"ref": "93:1", "all": true, "note": "وَٱلضُّحَىٰ: the sun letter ض."},
+        {"ref": "93:1", "all": true, "with_next": true, "note": "وَٱلضُّحَىٰ: the sun letter ض."},
         {"ref": "95:1", "all": true, "note": "وَٱلتِّينِ وَٱلزَّيْتُونِ: the sun letters ت and ز."}
+      ],
+      "showcase": [
+        {
+          "ref": "114:2",
+          "all": true,
+          "note": "In ٱلنَّاسِ the lam is silent and the noon is doubled.",
+          "note_ar": "في ٱلنَّاسِ لا تنطق اللام وتشدد النون."
+        }
       ],
       "cards": [
         {"q": "What happens to the lam of ال before a sun letter?", "a": "It is silent, and the sun letter is doubled (shown with a shaddah)."},
@@ -95,10 +117,18 @@
       "tips": ["Every letter that is not a sun letter is a moon letter."],
       "mistakes": ["Dropping the lam, as if it were a sun letter."],
       "examples": [
-        {"ref": "103:1", "all": true, "note": "وَٱلْعَصْرِ: the moon letter ع."},
-        {"ref": "89:1", "all": true, "note": "وَٱلْفَجْرِ: the moon letter ف."},
+        {"ref": "103:1", "all": true, "with_next": true, "note": "وَٱلْعَصْرِ: the moon letter ع."},
+        {"ref": "89:1", "all": true, "with_next": true, "note": "وَٱلْفَجْرِ: the moon letter ف."},
         {"ref": "108:1", "at": "اعطيناك الكوثر", "note": "ٱلْكَوْثَرَ: the moon letter ك."},
         {"ref": "97:2", "at": "ليلة القدر", "note": "ٱلْقَدْرِ: the moon letter ق."}
+      ],
+      "showcase": [
+        {
+          "ref": "113:1",
+          "all": true,
+          "note": "Pronounce the lam in ٱلْفَلَقِ clearly before the fa.",
+          "note_ar": "أظهر اللام في ٱلْفَلَقِ قبل الفاء."
+        }
       ],
       "cards": [
         {"q": "How do you pronounce the lam of ال before a moon letter?", "a": "Clearly, with a sukun: ٱلْقَمَرُ = al-qamar."},
@@ -129,6 +159,14 @@
         {"ref": "96:1", "at": "اقرا باسم ربك", "note": "بِٱسْمِ: the alif of ٱسْم is skipped."},
         {"ref": "87:1", "all": true, "note": "ٱسْمَ: the alif is skipped after سَبِّحِ."}
       ],
+      "showcase": [
+        {
+          "ref": "106:3",
+          "all": true,
+          "note": "When joining هَـٰذَا to ٱلْبَيْتِ, move straight into the lam of the article.",
+          "note_ar": "عند وصل هَـٰذَا بِٱلْبَيْتِ تسقط همزة الوصل وتنتقل إلى اللام مباشرة."
+        }
+      ],
       "cards": [
         {"q": "When is the hamzat al-wasl (ٱ) pronounced?", "a": "Only when you START reading on it. When joined to the previous word, it is skipped."}
       ]
@@ -155,6 +193,14 @@
         {"ref": "103:3", "at": "امنوا وعملوا", "note": "ءَامَنُوا۟ وَعَمِلُوا۟: two silent alifs."},
         {"ref": "95:6", "at": "امنوا وعملوا", "note": "ءَامَنُوا۟ وَعَمِلُوا۟: two silent alifs."},
         {"ref": "98:1", "at": "كفروا من", "note": "كَفَرُوا۟: a silent alif."}
+      ],
+      "showcase": [
+        {
+          "ref": "106:3",
+          "all": true,
+          "note": "The written alif after the plural waw in فَلْيَعْبُدُواْ is silent.",
+          "note_ar": "الألف بعد واو الجماعة في فَلْيَعْبُدُواْ تكتب ولا تنطق."
+        }
       ],
       "cards": [
         {"q": "What does a small round zero (۟) above a letter mean?", "a": "The letter is written but not pronounced."}
@@ -185,6 +231,14 @@
         {"ref": "4:64", "at": "اذ ظلموا", "note": "Mutajanisayn: ذ into ظ."},
         {"ref": "17:80", "at": "وقل رب", "note": "Mutaqaribayn: ل into ر."},
         {"ref": "4:158", "at": "بل رفعه", "note": "Mutaqaribayn: ل into ر."}
+      ],
+      "showcase": [
+        {
+          "ref": "109:4",
+          "all": true,
+          "note": "At the end of عَبَدتُّمْ the dal merges into the doubled ta.",
+          "note_ar": "في عَبَدتُّمْ تدغم الدال الساكنة في التاء المشددة."
+        }
       ],
       "cards": [
         {"q": "What's the difference between mutajanisayn and mutaqaribayn?", "a": "Mutajanisayn: two letters from the SAME place (but different qualities), e.g. ت/د. Mutaqaribayn: two letters from NEARBY places, e.g. ل/ر."}

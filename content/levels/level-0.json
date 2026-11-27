@@ -42,6 +42,12 @@
           "ref": "112:1",
           "all": true,
           "note": "Red: the echo (qalqalah) on the last letter."
+        },
+        {
+          "ref": "105:4",
+          "all": true,
+          "note": "Listen for the hidden meem as the first word joins بِحِجَارَةٍ.",
+          "note_ar": "استمع إلى إخفاء الميم عند وصل تَرْمِيهِمْ بِحِجَارَةٍ."
         }
       ],
       "cards": [
@@ -107,6 +113,20 @@
           "note": "Ih-di-naa: a kasrah, a kasrah, a fathah."
         }
       ],
+      "showcase": [
+        {
+          "ref": "108:2",
+          "all": true,
+          "note": "In لِرَبِّكَ listen for the short i on the lam and the short a on the ra and kaf.",
+          "note_ar": "في لِرَبِّكَ استمع إلى كسرة اللام وفتحتي الراء والكاف."
+        },
+        {
+          "ref": "114:2",
+          "all": true,
+          "note": "مَلِكِ starts with a fathah and has a kasrah on both the lam and the kaf.",
+          "note_ar": "تبدأ مَلِكِ بفتحة على الميم، وعلى اللام والكاف كسرة."
+        }
+      ],
       "cards": [
         {
           "q": "Which short vowel is a small line BELOW a letter?",
@@ -147,7 +167,7 @@
         {
           "ref": "1:2",
           "at": "الحمد",
-          "note": "Al-ḥamd: a sukun on the lam, and another on the meem when you stop."
+          "note": "Al-ḥamdu: the lam and meem both carry a sukun."
         },
         {
           "ref": "1:5",
@@ -158,6 +178,14 @@
           "ref": "1:6",
           "at": "المستقيم",
           "note": "Al-mus-ta-qeem: sukuns on the lam and the sin."
+        }
+      ],
+      "showcase": [
+        {
+          "ref": "112:3",
+          "all": true,
+          "note": "The meem of لَمْ closes the syllable. Join it straight into the next word.",
+          "note_ar": "تغلق الميم الساكنة المقطع في لَمْ. صلها بالكلمة التالية من غير حركة."
         }
       ],
       "cards": [
@@ -210,6 +238,14 @@
           "note": "Tab-bat: a doubled ba."
         }
       ],
+      "showcase": [
+        {
+          "ref": "107:2",
+          "all": true,
+          "note": "Hold the doubled ع in يَدُعُّ as the reciter connects to the next word.",
+          "note_ar": "لاحظ تشديد العين في يَدُعُّ عند وصلها بالكلمة التالية."
+        }
+      ],
       "cards": [
         {
           "q": "A letter with a shaddah is pronounced...",
@@ -253,6 +289,14 @@
           "ref": "103:2",
           "at": "خسر",
           "note": "Khus-rin: kasratan."
+        }
+      ],
+      "showcase": [
+        {
+          "ref": "105:3",
+          "all": true,
+          "note": "Listen for the clear n of the fathatan in طَيْرًا before the hamza of أَبَابِيلَ.",
+          "note_ar": "استمع إلى نون تنوين الفتح في طَيْرًا قبل همزة أَبَابِيلَ."
         }
       ],
       "cards": [
@@ -315,6 +359,14 @@
           "ref": "1:4",
           "at": "ملك يوم الدين",
           "note": "Maa-li-ki (dagger alif), yawm (a different sound), ad-deen (yaa)."
+        }
+      ],
+      "showcase": [
+        {
+          "ref": "113:1",
+          "all": true,
+          "note": "The waw in أَعُوذُ gives a long oo. Compare it with the short u at the end of the word.",
+          "note_ar": "الواو في أَعُوذُ مد، وقارنها بالضمة القصيرة على الذال."
         }
       ],
       "cards": [
@@ -381,6 +433,14 @@
           "ref": "100:4",
           "at": "فاثرن به",
           "note": "Bihee: small yaa."
+        }
+      ],
+      "showcase": [
+        {
+          "ref": "111:4",
+          "all": true,
+          "note": "The small waw after the ha in وَٱمْرَأَتُهُۥ lengthens the oo as you connect.",
+          "note_ar": "الواو الصغيرة بعد الهاء في وَٱمْرَأَتُهُۥ تمد الضمة عند الوصل."
         }
       ],
       "cards": [
