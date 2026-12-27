@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Tarteel · Learn tajweed the friendly way</title>
   <meta name="description" content="A friendly, step-by-step way to learn tajweed with the Madinah Mushaf, tajweed colors, audio and flashcards.">
-  <meta name="theme-color" content="#111113">
-  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light dark">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Tarteel · Learn tajweed the friendly way">
   <meta property="og:description" content="A step-by-step tajweed course with the Madinah Mushaf in color, word-by-word recitation and spaced flashcards.">
@@ -17,7 +17,8 @@
   <meta name="apple-mobile-web-app-title" content="Tarteel">
   <style>html[data-booting] body { visibility: hidden; }</style>
   <script>
-    // Runs before first paint, so Arabic never flashes as English and the saved theme never flashes.
+    // Runs before first paint, so Arabic never flashes as English and the theme never flashes.
+    // data-theme is always "light" or "dark": the stored choice, else the system's.
     (function () {
       var root = document.documentElement, lang = new URLSearchParams(location.search).get('lang'), theme;
       try {
@@ -26,52 +27,20 @@
         theme = ((JSON.parse(localStorage.getItem('tarteel.v1')) || {}).settings || {}).theme;
       } catch (e) { /* optional storage */ }
       if (lang === 'ar') { root.lang = 'ar'; root.dir = 'rtl'; root.setAttribute('data-booting', ''); }
-      if (theme === 'light' || theme === 'dark') root.setAttribute('data-theme', theme);
+      if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      root.setAttribute('data-theme', theme);
       addEventListener('load', function () { root.removeAttribute('data-booting'); });
     })();
   </script>
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/UthmanicHafs-v22.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/tajweed.css?v=090cb5d3c6">
-  <link rel="stylesheet" href="css/style.css?v=5e6518914c">
-<link rel="stylesheet" href="css/glass-buttons.css?v=20fcc4a640" data-hb-glass>
+  <link rel="stylesheet" href="css/fonts.css?v=26effd6c78">
+  <link rel="stylesheet" href="css/style.css?v=fc0ab6601b">
 </head>
 <body data-hb-project="tarteel">
-  <a class="skip" href="#app">Skip to content</a>
-
-  <header class="top">
-    <a class="brand" href="#/" aria-label="Tarteel home">
-      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3a9.5 9.5 0 1 0 0 18 8 8 0 1 1 0-18z"/><circle cx="17.5" cy="8" r="1.8"/></svg>
-      <span class="brand-name">Tarteel</span>
-    </a>
-    <nav class="nav" aria-label="Main">
-      <a href="#/" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 10.4V20a1 1 0 0 0 1 1h5.5v-6.5h5V21H20a1 1 0 0 0 1-1v-9.6z"/></svg><span>Home</span></a>
-      <a href="#/path" data-nav="path"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5a3 3 0 0 1 1 5.83V14a2 2 0 0 0 2 2h6.17a3 3 0 1 1 0 2H9a4 4 0 0 1-4-4V8.33A3 3 0 0 1 6 2.5z"/></svg><span>Guided path</span></a>
-      <a href="#/practice" data-nav="practice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 4h9A2.500 2.500 0 0 1 17 6.5v9a2.500 2.500 0 0 1-2.500 2.500h-9A2.500 2.500 0 0 1 3 15.5v-9A2.500 2.500 0 0 1 5.5 4zM19 8.200a2.500 2.500 0 0 1 2 2.450v8.850a2.500 2.500 0 0 1-2.500 2.500H9.650a2.500 2.500 0 0 1-2.450-2h9.300a2.500 2.500 0 0 0 2.500-2.500z"/></svg><span>Flashcards</span></a>
-      <a href="#/symbols" data-nav="symbols"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.300 7.700L22 12l-7.700 2.300L12 22l-2.300-7.700L2 12l7.700-2.300z"/></svg><span>Symbols</span></a>
-    </nav>
-    <div class="top-actions">
-      <button class="language-btn" id="btn-language" type="button" lang="ar" dir="rtl" aria-label="العربية">العربية</button>
-      <button class="icon-btn" id="btn-colors" type="button" aria-label="Open the tajweed color key" title="Color key"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3.5"/><circle cx="16" cy="8" r="3.5"/><circle cx="12" cy="15.5" r="3.5"/></svg></button>
-      <button class="icon-btn" id="btn-theme" type="button" aria-label="Switch light or dark theme" title="Theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 4a8 8 0 0 1 0 16z"/></svg></button>
-    </div>
-  </header>
-
-  <main id="app" tabindex="-1" aria-live="polite"></main>
-  <noscript><p style="max-width:40rem;margin:3rem auto;padding:0 1rem;font-family:system-ui,sans-serif">Tarteel needs JavaScript to show the lessons and play the recitation. Please enable it and reload the page.</p></noscript>
-
-  <footer class="foot on-dark"><div class="foot-in">
-    <p>Text: Madinah Mushaf (Hafs ʿan ʿĀṣim) in the <abbr title="King Fahd Glorious Quran Printing Complex">KFGQPC</abbr> Uthmanic script. Tajweed annotation and word timings via Quran.com. Recitation: Mahmoud Khalil Al-Husary.</p>
-    <p>Tarteel is a study aid. Please learn with a qualified teacher, and recite back to them. <a href="#/about">About &amp; credits</a></p>
-  </div></footer>
-
-  <dialog id="colors-dialog" aria-labelledby="colors-title">
-    <form method="dialog" class="dlg-head">
-      <h2 id="colors-title">Tajweed color key</h2>
-      <button class="icon-btn" aria-label="Close">✕</button>
-    </form>
-    <div id="colors-body"></div>
-  </dialog>
+  <div id="root"></div>
+  <noscript><p style="max-width:40rem;margin:3rem auto;padding:1rem;font-family:system-ui,sans-serif;color-scheme:light dark;background:Canvas;color:CanvasText">Tarteel needs JavaScript to show the lessons and play the recitation. Please enable it and reload the page.</p></noscript>
 
   <audio id="player" preload="none"></audio>
 
@@ -79,6 +48,6 @@
   <script src="data/ar.js?v=12e9356bdb"></script>
   <script src="js/i18n.js?v=8438c6d29e"></script>
   <script src="js/audio.js?v=050b6b45bb"></script>
-  <script src="js/app.js?v=8fb7815da4"></script>
+  <script src="js/app.js?v=7779d45025"></script>
 </body>
 </html>
