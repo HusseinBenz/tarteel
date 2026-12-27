@@ -5,9 +5,8 @@ A cute, calm e-learning course for **tajweed**, delivered two ways from one sour
 | Deliverable | Where | What it is |
 |---|---|---|
 | 🌐 **Static website** | [`site/`](site/) | Open `site/index.html`, or host the folder anywhere (GitHub Pages, Netlify, any web server). No build step, no backend. |
-| 🃏 **Anki decks** | [`dist/anki/`](dist/anki/) | `Tarteel-Complete.apkg` plus one package per level and one for the rule symbols. 438 notes, 570 cards, with audio. |
 
-The website is available in **English and Arabic**, with a language switch in the header. Arabic uses a right-to-left interface and concise, adapted explanations for all 52 lessons, all 173 concept cards, and all 26 symbols. Both languages share the same 527 website cards, Quran examples, audio and saved progress. Downloadable Anki decks remain in English (438 notes, 570 cards, including reverse symbol and color cards).
+The website is available in **English and Arabic**, with a language switch in the header. Arabic uses a right-to-left interface and concise, adapted explanations for all 52 lessons, all 173 concept cards, and all 26 symbols. Both languages share the same 527 website cards, Quran examples, audio and saved progress.
 
 The Quran text is the **Madinah Mushaf** shown in its **original KFGQPC Uthmanic Hafs font**, colored with tajweed, and every fragment of a verse carries a label with the **surah, verse number and Mushaf page**.
 
@@ -51,15 +50,13 @@ Other learning aids: record your own recitation on a card and play it next to th
 
 Over https the site installs as an app and keeps working offline. *About ▸ Use offline* saves every clip on the device.
 
-**Anki.** In Anki choose *File ▸ Import* and pick `dist/anki/Tarteel-Complete.apkg` (or just the levels you want). You get a deck tree: `Tarteel ▸ Level N ▸ one subdeck per rule`, plus `Tarteel ▸ Rule Symbols`. The font is embedded, so the Mushaf script displays correctly on desktop, AnkiDroid and AnkiMobile.
-
 ## Rebuild or extend
 
 Requires Python 3.10+, `pip install -r requirements.txt`, and ffmpeg: either on your PATH or from `pip install imageio-ffmpeg`.
 
 ```bash
 python tools/build.py --check    # validate every example against the Quran text
-python tools/build.py            # rebuild model, audio, website data and Anki decks
+python tools/build.py            # rebuild model, audio, website data and Anki decks (written to dist/, not committed)
 ```
 
 The first run downloads the source data into `build/` (git-ignored). Lessons live in [`content/`](content/) as JSON, and each example is a *reference* to a verse (`{"ref": "68:19", "at": "من ربك"}`), so no Arabic is typed by hand and a wrong example fails the build. See the [content guide](docs/CONTENT-GUIDE.md) and the [architecture](docs/ARCHITECTURE.md).

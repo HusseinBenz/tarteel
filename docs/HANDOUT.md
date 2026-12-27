@@ -2,7 +2,7 @@
 
 *A one-stop summary of the course. Print it, keep it beside your Mushaf, and practice with a teacher.*
 
-Course site: <https://husseinbenz.github.io/tarteel/> · Anki decks: on the site's home page.
+Course site: <https://husseinbenz.github.io/tarteel/>.
 
 ---
 
@@ -10,7 +10,7 @@ Course site: <https://husseinbenz.github.io/tarteel/> · Anki decks: on the site
 
 1. **Learn one lesson** (about 10 minutes): meet the rule, read the examples aloud, press play.
 2. **Do the flashcards** for that lesson. Say the fragment out loud *before* you flip.
-3. **Review daily** in the Flashcards section or in Anki (5 to 10 minutes).
+3. **Review daily** in the Flashcards section (5 to 10 minutes).
 4. **Recite to your teacher.** Tajweed is learned by listening and being corrected.
 
 > Counts below are steady beats, about one finger movement each. They follow the common teaching for Hafs ʿan ʿĀṣim. If your teacher differs, follow your teacher.
