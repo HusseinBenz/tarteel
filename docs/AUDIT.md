@@ -95,6 +95,47 @@ Scope: a study of the interface, the flows and the audio, followed by the change
 
 Not verified: nobody listened to the clips against the highlight, so its accuracy rests on the Quran.com timings and the measurements in `ARCHITECTURE.md`. Recording and offline use ran only in headless Edge with a generated microphone signal, not with a real microphone or on Safari, Firefox or a phone. Installing the app was not tested. The service worker runs only over https, so its first real exercise is the published site.
 
+## Redesign — 27 December 2026
+
+Scope: the interface was rebuilt in `web/` (plan and deliberate differences in [`REDESIGN.md`](REDESIGN.md)); course content, audio, word timings, scheduler and stored progress are unchanged. An independent review of a preview then found the problems listed below, which were fixed before this run.
+
+The sections above describe the previous interface. Glass buttons, the hero and the home page no longer exist.
+
+### Found by the review and fixed
+
+| Finding | Change |
+|---|---|
+| A double tap on *Show answer* also graded the card; a double tap on a grade flipped the next one | Controls ignore input for 400 ms after the card or side changes, and ignore held keys |
+| On a sideways phone the two bars hid the verse | One-row bars and a smaller verse on short windows |
+| Level, course and learned-card counts had disappeared | Back on Learn, Today and Practice |
+| No search, language or theme inside a lesson or sitting | A *More* menu in the focus bar |
+| Today could suggest cards of lessons not taken, a goal button that could not finish the goal, and "Reviews done" without a review | See REDESIGN.md |
+| Back left the screen instead of closing the color key or search; Learn forgot where the learner was | Both fixed |
+| Lesson steps did not say which level or meaning | One line on every step |
+| Smaller items: faint highlight on identify cards, uneven recording buttons, tab order on the first visit, two names for one card type, different counts for the same review, wording for a finished course and for a wrong answer in Arabic, grade intervals wrapping at 320px, unreadable no-JavaScript message on dark systems, missing focus ring on tab panels, card type setting described wrongly | Fixed |
+
+### Verification
+
+`node tools/audit_site.cjs` now runs in 21 parts, at most four browsers at once (`--part=<name>,…` runs some). Last full run on the release build, in Microsoft Edge: **21 of 21 passed** in 183 s.
+
+| Part | Result |
+|---|---|
+| `data` | 52 lessons, 527 cards, 190 fragments; 8 asset stamps and the service worker current |
+| `routes-en`, `routes-ar` | 1,048 page checks each, over 253 routes at 390px and 1280px, light and dark: 0 overflow, 0 untranslated strings, no errors |
+| `content` | 5,794 lesson text fields found on screen (52 lessons, both languages, both widths); 0 missing |
+| `contrast` | 3,422 text checks, 102 of keyboard hints: 0 under 4.5:1 (14 large color samples held to 3:1) |
+| `audio` | Highlight against the player clock: 1,000 frames at 1× and 434 at 0.5×, none out of step; one word; listen and repeat; play all; recording |
+| `taps` | Double taps (touch and mouse) and eager or held keys never grade unseen |
+| `landscape-844`, `landscape-667` | 476 card fronts and 430 answers each, 90 presses of Listen, 104 lesson steps: the whole verse fits |
+| `today`, `back`, `polish` | The review findings above |
+| `cards`, `sittings`, `switch`, `controls` | Card types, keys after a session, capped sittings, backup, settings clicked once per click, language switch inside a sitting, keyboard hints |
+| `redirects`, `progress` | 47 old or unknown addresses; progress saved by the previous interface loads unchanged |
+| `offline`, `stale`, `file` | Offline play; old cached page with missing scripts; opening from disk |
+
+Also: 41 engine tests and the type check pass; stamping a second time changes nothing.
+
+Not checked: real phones or tablets, Safari or Firefox, screen readers, and listening to the recordings.
+
 ## Remaining gaps
 
 | Priority | Finding | Next step |
@@ -107,6 +148,8 @@ Not verified: nobody listened to the clips against the highlight, so its accurac
 | Medium | Tarteel does not listen to the learner. Recording lets them compare by ear, but nothing scores pronunciation. | Keep directing learners to a teacher. Automatic assessment would need a speech model and a privacy review. |
 | Low | Tapping a word is pointer-only. Keyboard users get the whole clip from the Listen button. | Make words focusable if single-word playback proves important for keyboard users. |
 | Low | The Anki decks were not rebuilt in this pass and carry no word timings. | Rebuild with `python tools/build.py` when the decks next change. |
+| Low | 16 of the 89 identify cards (idhhar, idhhar shafawi, moon lam) mark no letters. The question no longer says "(highlighted letters)" on them. | Mark the letters in the content if a pointer is wanted. |
+| Low | The build writes the notices of every bundled library to `site/THIRD-PARTY-LICENSES.txt`, but `NOTICE.md` does not mention that file. | Add a line to `NOTICE.md`. |
 | Owner decision | `NOTICE.md` records unresolved recording-use terms and the absence of a chosen project license. | Confirm source permissions and choose the project's license. No license was assumed or changed during this work. |
 
 The first audit pass above made no publishing or remote repository changes.

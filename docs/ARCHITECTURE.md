@@ -48,7 +48,7 @@ flowchart LR
 | **One model, two renderers** | The curriculum is authored once. `build_model.py` turns it into cards and decks; the site and Anki builders only *render*. |
 | **Examples are references, not copied text** | A content author writes `{"ref": "68:19", "at": "من ربك"}`. The pipeline finds the words in the real verse, so there are no typos in the Quran text and word numbers are never counted by hand. |
 | **Every example is validated** | A lesson can declare `expect` (a tajweed color that must appear) or `check` (a text test such as "noon sakinah before a throat letter"). A wrong example **fails the build**. While authoring this course the validator caught several bad picks. |
-| **Static site, no framework** | No server, no build step for the front end, works from `file://` and GitHub Pages. Course data ships as a `<script>` (`data/content.js`), not a `fetch`, so opening `index.html` directly works. |
+| **Static site** | No server. The interface is built (React, TypeScript, Vite) into one classic script and one stylesheet that are part of `site/`, so publishing is still copying a folder, and it works from `file://` and GitHub Pages. Course data ships as a `<script>` (`data/content.js`), not a `fetch`, so opening `index.html` directly works. |
 | **Progress lives in the browser** | `localStorage` only. No accounts, no tracking. The site also works with storage disabled. |
 | **Audio cut per fragment** | Each card plays exactly its words, not the whole verse. Clips are cut with ffmpeg using per-word timings and are shared by the site and Anki. |
 | **Word timings ship with the text** | Each fragment carries when every word sounds inside its clip, so the site can highlight the word being recited. See "Sound and text in step" below. |
@@ -94,7 +94,7 @@ What was measured (16 November 2026, all 202 clips and the 148 verses they come 
 | Clip length against its timings | Equal to within 1 ms on all 202 clips |
 | First word of a verse: where the sound starts against where the timing says | Median 10 ms early, 80% within −40 to +10 ms (114 clips) |
 | Word boundaries across 665 boundaries | Energy dips cluster 50 to 100 ms after the timed boundary, which is where a word's opening consonant sits. No overall offset |
-| Highlight against the player clock, in a browser | 0 frames out of step, at 1× and 0.5× (`tools/audit_site.cjs`) |
+| Highlight against the player clock, in a browser | 0 frames out of step, at 1× and 0.5× (`tools/audit_site.cjs`, repeated on the current interface on 27 December 2026) |
 
 The timings themselves come from Quran.com and were not corrected by hand. Nobody has listened to all 202 clips against the highlight; the checks above are instrumental.
 
@@ -164,22 +164,55 @@ Packages: `Tarteel-Complete.apkg` (everything), one package per level, and `Tart
 
 ```mermaid
 flowchart LR
-    H["#/ Home"] --> P["#/path Guided path"]
-    H --> F["#/practice Flashcards"]
-    P --> LV["#/level/N"]
-    LV --> LE["#/lesson/ID"]
-    LE --> L1["learn"] --> L2["see"] --> L3["try<br/>(flashcard session)"]
-    F --> D["#/practice/DECK<br/>session"]
-    H --> S["#/symbols"]
-    H --> C["#/colors"]
+    T["#/ Today"] --> LE["#/lesson/ID<br/>learn → see → try"]
+    T --> RV["#/practice/all?mine<br/>the review"]
+    L["#/learn<br/>#/learn/N"] --> LE
+    L --> LV["#/practice/level-N"]
+    P["#/practice"] --> RV
+    P --> DR["#/practice/drill/T<br/>one skill"]
+    P --> LV
+    R["#/reference<br/>rules · signs · colors"] --> LE
+    S["#/settings"]
+    A["#/about"]
 ```
 
-**Two ways to learn**
+| Route | View | Layout |
+|---|---|---|
+| `#/` | Today: due reviews, then the next lesson, then the daily goal | Browse |
+| `#/learn`, `#/learn/N` | The course as an accordion of 8 levels, level N open | Browse |
+| `#/lesson/ID`, `…/learn`, `…/see`, `…/try` | A lesson: Learn, Listen, Practice | Focus |
+| `#/practice` | Review, skill drills, practice by level | Browse |
+| `#/practice/DECK` | A sitting from a deck (`all`, `level-N`, `symbols`, `colors`, `lesson-ID`, …) | Focus |
+| `#/practice/all?mine` | The suggested review: cards already met and cards of finished lessons (everything once the course is finished) | Focus |
+| `#/practice/all?all` | Every card, shuffled | Focus |
+| `#/practice/DECK?anyway` | Cards that are not due yet | Focus |
+| `#/practice/drill/T` | One card type, `r i c s k`; `?scope=mine` or `all` | Focus |
+| `#/reference/rules`, `/signs`, `/signs/ID`, `/colors` | Reference | Browse |
+| `#/settings`, `#/about` | Settings, About | Browse |
 
-- **Guided path** (progressive): each lesson is *meet the rule → see examples → try it*. The first example plays beside the explanation. Finishing the practice marks the lesson done, and the path map shows "you are here".
-- **Flashcards** (repetitive): jump straight into any deck. A simplified SM-2 spaced-repetition scheduler (Again / Hard / Good / Easy) brings hard cards back sooner. A sitting holds at most 20 cards and offers the rest afterwards. Options: card types, smart review or free shuffle, autoplay on flip, new cards per day, daily goal.
+The addresses of the earlier interface redirect with `location.replace`, so Back still works: `#/path` and `#/level/N` to Learn, `#/symbols` and `#/symbols/ID` to the signs, `#/colors` to the colors. Unknown addresses go to Today.
 
-The home page has two states. A new visitor gets the pitch and a live verse to play. A returning learner gets what is due, the next lesson, today's goal and the streak. The reasons behind each practice feature are in [`LEARNING.md`](LEARNING.md).
+**Two layouts.** *Browse* has a sidebar (from 1024px) or a bottom tab bar, a top bar with search, color key, language and theme or settings, and a footer. *Focus* (lesson and sitting) has one top bar with exit, title, steps, progress, the color key and a *More* menu (search, language, theme), and a bottom bar with the controls. On a window 500px high or less, such as a phone held sideways, both bars become one row each.
+
+**Back.** The color key and search have no address. While one is open there is one extra history entry for the same address (`web/src/lib/overlay.ts`), so Back closes it and leaves the screen as it was. Learn keeps its open levels, filter and scroll position for each history entry, so Back returns to the same place.
+
+## Front end
+
+`web/` holds the source; `npm run build` there writes `site/js/app.js` (an IIFE) and `site/css/style.css` and stamps the page. Commands and rules: [`web/README.md`](../web/README.md). Design decisions: [`REDESIGN.md`](REDESIGN.md) and [`DESIGN-SYSTEM.md`](DESIGN-SYSTEM.md).
+
+| Folder in `web/src/` | Contents |
+|---|---|
+| `engine/` | Course data, storage, scheduler, progress and session queue: the learning mechanism, ported from the previous `app.js`. Storage key `tarteel.v1` and its shape are unchanged |
+| `lib/` | Router, language, theme, audio access, overlay history, toast |
+| `components/ui/` | shadcn/ui components |
+| `components/tajweed/` | `Verse`, play buttons, rule chips, rule card, color list |
+| `components/layout/` | The two layouts and the navigation |
+| `features/` | One folder per screen |
+| `messages/` | Arabic for the strings that `site/js/i18n.js` does not have |
+
+`site/js/audio.js` and `site/js/i18n.js` are not built: the interface calls them. `audio.js` changes the page itself (labels, `aria-pressed`, word highlighting), so React leaves those nodes alone.
+
+A card's controls ignore input for 400 ms after the card or its side appears, and ignore held keys, so a double tap cannot grade a card that was never seen. The guard is in the session view, not in the engine.
 
 ## Offline and installation
 
@@ -189,7 +222,9 @@ The home page has two states. A new visitor gets the pitch and a live verse to p
 |---|---|
 | The page | Network first, so a release is seen at once; the saved copy when offline |
 | `?v=` scripts, styles, data | Saved on first use, then served from the device. The hash changes with the file, so they cannot go stale |
-| Audio, fonts, images | Saved on first use. *About ▸ Use offline* fetches all 202 clips |
+| Audio, fonts, images | Saved on first use. *Settings ▸ Offline audio* fetches all 202 clips |
+
+On install the worker saves every asset the page names and every font the stylesheets name. It reads the font addresses out of the stylesheet text, so a comment there must not contain one that does not exist.
 
 `build_site.py --stamp` writes two versions into `sw.js`: one from the stamped page, one from the list of media files. A new version retires the old cache. `manifest.webmanifest` and the PNG icons from `tools/build_icons.py` make the site installable.
 
@@ -210,13 +245,15 @@ tarteel/
 │  ├─ build_site.py      data.js + color css + asset and worker versions
 │  ├─ build_anki.py      .apkg packages
 │  ├─ build_icons.py     app icons (run only when the mark changes)
-│  ├─ audit_site.cjs     browser audit: every route, sync, recording, offline
+│  ├─ audit_site.cjs     browser audit, in parts: routes, lessons, audio, sittings, offline, …
 │  └─ preview_anki.py    dev: render Anki templates as HTML
+├─ web/                  source of the interface (React, TypeScript, Vite, Tailwind, shadcn/ui)
 ├─ site/                 the deployable static website
-│  ├─ index.html, sw.js, manifest.webmanifest, css/, fonts/, audio/, data/, downloads/
-│  └─ js/                app.js (views, scheduler), audio.js (player, highlight, recorder), i18n.js
+│  ├─ index.html, sw.js, manifest.webmanifest, fonts/, audio/, data/, downloads/
+│  ├─ css/               style.css (built), fonts.css (hand-written), tajweed.css (generated)
+│  └─ js/                app.js (built), audio.js (player, highlight, recorder), i18n.js
 ├─ dist/anki/            the Anki packages
-├─ docs/                 this document, the content guide, the design system and the handout
+├─ docs/                 this document, the content guide, the design system, the redesign and the handout
 ├─ graphify-out/         code knowledge graph, report and viewer (see README)
 └─ build/                downloaded source data (git-ignored)
 ```
@@ -224,8 +261,9 @@ tarteel/
 ## Accessibility and robustness
 
 - Light and dark themes (follows the system, with a manual toggle), respects `prefers-reduced-motion`.
-- Keyboard flow in flashcards (Space, 1–4, P); visible focus; semantic buttons and links; progress bars have ARIA values.
+- Keyboard flow in flashcards (Space, 1–4, P); Ctrl/⌘ K for search; visible focus; semantic buttons and links; progress bars have ARIA values. Keyboard hints are shown only where there is a keyboard.
+- Targets of at least 44px below 1024px wide.
 - Every rule color has a name, so color is never the only signal, and "identify" cards deliberately remove color.
 - Works with `localStorage` blocked (progress simply isn't saved).
-- The highlighted word is marked with a neutral outline, never by changing a letter's color. Tapping a word is a pointer shortcut; the Listen button gives keyboard users the whole clip.
+- The highlighted word is marked with a neutral outline, and the letters asked about with a tint and a line, never by changing a letter's color. Tapping a word is a pointer shortcut; the Listen button gives keyboard users the whole clip.
 - Without a microphone, a secure context or `MediaRecorder`, the recording controls are not shown. A recording is held in memory for one card and is never stored or sent.

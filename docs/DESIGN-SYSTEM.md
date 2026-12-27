@@ -1,141 +1,84 @@
 # Design system
 
-Tarteel's interface uses a design language derived from [xintra.org](https://www.xintra.org/): near-black panels with a purple glow, thin monospaced headlines, uppercase mono labels and hairline-bordered cards. The values below were measured from the live site's computed styles.
+The interface is [shadcn/ui](https://ui.shadcn.com/) on its neutral base: ink on white, or light on near-black. The idea behind it: **the only color on screen is tajweed**. When a learner sees a color on a letter, it means a rule.
 
-Tokens live at the top of [`site/css/style.css`](../site/css/style.css). Anki's card CSS in [`tools/build_anki.py`](../tools/build_anki.py) repeats the same values as literals, so change both. Rule colors are separate: they live in [`content/legend.json`](../content/legend.json), and both deliverables generate from that file.
+Tokens live in [`web/src/index.css`](../web/src/index.css), the styles of the learning tools in [`web/src/styles/learning.css`](../web/src/styles/learning.css). Rule colors are separate: they live in [`content/legend.json`](../content/legend.json), and both deliverables generate from that file (the site's copy is `site/css/tajweed.css`). The Anki card CSS in [`tools/build_anki.py`](../tools/build_anki.py) has its own literal values and still follows the earlier visual style.
 
-## What was adopted, and what was not
+## Rules that override everything else
 
-| From xintra.org | Status |
-|---|---|
-| Neutrals, purple scale, lime accent | Adopted |
-| Radii, hairline borders, mono label style, eyebrows, large `01` numerals, dark gradient panels | Adopted |
-| DM Sans, DM Mono (open license) | Adopted |
-| AeonikFono (their headline font) | **Not used.** It is a commercial font. Headlines use DM Mono Light instead |
-| `#A355FF` button with light text | **Changed.** It measures 3.51:1, below the 4.5:1 needed for small text |
-| Logo, name, imagery, copy | **Not used.** Tarteel keeps its own identity and its mascot, Noor |
+1. **No interface color on or near Arabic.** Quran text uses only the neutral ink and the rule colors. The interface has no brand color. The exceptions are right and wrong (`good`, `bad`), always beside an icon and a word, and destructive actions.
+2. **Arabic never gets letter spacing.** `letter-spacing` breaks cursive joining. Quran text always uses KFGQPC Hafs with `letter-spacing: 0`; in the Arabic edition tracking is off everywhere.
+3. **Interface text goes through `<Rich>`** when it may contain Arabic, so Arabic words get the Mushaf font.
+4. **The word being recited is marked behind the letters, never on them.** `.w.now` is a neutral outline (`--word-ring`), with a 10% white tint (`--word-now`) in the dark theme only. In the light theme there is no fill, because a tint would take the weakest rule color (Idgham Shafawi, 3.04:1 on white) below 3:1. A letter's color still means only its rule.
+5. **The letters asked about are marked the same way.** `.tj-mark` is a neutral tint (`--hl`) with a 3px line under it (`--mark-line`, 5.9:1 on white and 8.4:1 on the dark page). The letters keep their color.
 
-The original brief asked for a friendly, cute course, and this language is much starker. Noor, the plain-spoken copy and the "one friendly step at a time" tagline carry that friendliness.
+## Color
 
-## Rules that override the system
-
-1. **Purple is for the interface, never for Arabic.** The brand purple (hue 268°) sits only 15° to 18° from the Permissible Madd and Ikhfa rule colors. Quran text uses only the neutral ink and rule colors, so a color on a letter always means a rule.
-2. **Arabic never inherits tracking or the mono font.** `letter-spacing` breaks cursive joining. Arabic always uses KFGQPC Hafs with `letter-spacing: 0`. For the same reason, titles must not contain Arabic (the build rejects it); use the lesson's `arabic` field.
-3. **Interface text goes through `rich()`** when it might contain Arabic, so Arabic words get the Mushaf font.
-4. **The word being recited is marked behind the letters, never on them.** `.w.now` is a neutral outline (`--word-ring`), with a 10% white tint (`--word-now`) on dark surfaces only. On light there is no fill, because a tint would take the weakest rule color (Idgham Shafawi, 3.04:1 on white) below 3:1; on dark the weakest stays at 3.75:1. A letter's color still means only its rule.
-5. **Always-dark regions use the dark rule colors.** A verse inside `.on-dark` (the home page's live demo) takes the dark-theme rule colors in either theme. `build_site.py` generates that block in `tajweed.css`.
-
-## Tokens
-
-### Color: primitives
-
-| Token | Value | Token | Value |
-|---|---|---|---|
-| `--n-0` | `#FFFFFF` | `--v-100` | `#F1E6FF` |
-| `--n-50` | `#F1F1F3` | `--v-300` | `#D6B3FF` |
-| `--n-100` | `#E4E4E7` | `--v-400` | `#C08AFF` (added for links on dark) |
-| `--n-300` | `#B7B7BF` | `--v-500` | `#A355FF` |
-| `--n-500` | `#757583` | `--v-600` | `#8A38F5` |
-| `--n-600` | `#4D4D56` | `--v-900` | `#291540` |
-| `--n-700` | `#393940` | `--lime` | `#E3F26C` |
-| `--n-800` | `#1F1F22` | | |
-| `--n-900` | `#111113` | | |
-
-### Color: semantic
+Theme is `data-theme` on `<html>`, always `light` or `dark` (the setting may be *system*). `tajweed.css` reads the same attribute.
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `--bg` | `n-50` | `n-900` | Page |
-| `--surface` | `n-0` | `n-800` | Cards, verses |
-| `--surface-2` | `n-50` | `#2A2A2E` | Notes, tags, list rows |
-| `--ink` | `n-900` | `n-50` | Text, plain Arabic |
-| `--muted` | `n-600` | `n-300` | Secondary text |
-| `--line` | `n-100` | `n-700` | Hairlines |
-| `--line-strong` | `n-300` | `n-500` | Outlined controls |
-| `--primary` / `--on-primary` | `v-600` / `n-0` | `v-500` / `n-900` | Filled buttons |
-| `--link` | `v-600` | `v-400` | Links |
-| `--hl` | lime 85% | lime 24% | "Identify" target letters |
-| `--good`, `--warn`, `--bad` | `#14733F`, `#975700`, `#C0282E` | `#5FD592`, `#F0B35A`, `#FF7B80` | Grades and answers |
+| `--background` | `oklch(1 0 0)` | `oklch(0.145 0 0)` | Page |
+| `--card`, `--popover` | `oklch(1 0 0)` | `oklch(0.185 0 0)`, `oklch(0.205 0 0)` | Cards, verses; menus and sheets |
+| `--foreground` | `oklch(0.145 0 0)` | `oklch(0.985 0 0)` | Text, uncolored Arabic |
+| `--muted-foreground` | `oklch(0.5 0 0)` | `oklch(0.73 0 0)` | Secondary text (6.0:1 and 8.3:1 on the page) |
+| `--primary` | `oklch(0.205 0 0)` | `oklch(0.922 0 0)` | The one filled button of a screen |
+| `--muted`, `--accent` | `oklch(0.97 0 0)`, `oklch(0.955 0 0)` | `oklch(0.245 0 0)`, `oklch(0.269 0 0)` | Notes, hover |
+| `--border`, `--input`, `--ring` | grays | white at 12% and 18%, gray | Hairlines, controls, focus |
+| `--good` / `--good-soft` | `#14733F` / `#E3F6EA` | `#5FD592` / `#15301F` | Right answer |
+| `--bad` / `--bad-soft` | `#B4232A` / `#FDE8E9` | `#FF8A8F` / `#3B1D21` | Wrong answer |
 
-The header, hero, lesson banner, due card and footer are always dark: `.on-dark` re-points the semantic tokens in either theme.
+### Rule colors on these surfaces
 
-### Type
+Measured on 27 December 2026 against the page. Large Arabic needs 3:1.
 
-| Role | Font | Size / weight | Notes |
-|---|---|---|---|
-| Headline | DM Mono | `clamp(2rem, 5vw, 3.25rem)` / 300 | `-.01em` tracking |
-| Section heading | DM Mono | `clamp(1.4rem, 3vw, 1.9rem)` / 300 | |
-| Card heading | DM Mono | 1.15rem / 400 | |
-| Numeral | DM Mono | 3rem / 400 | `01`, level numbers |
-| Label | DM Mono | 13px / 400 | Uppercase, `.02em` tracking |
-| Small label | DM Mono | 11px / 400 | Tags, card header |
-| Body | DM Sans | 16px / 400 | |
-| Quran | KFGQPC Hafs V22 | `clamp(2rem, 6.5vw, 3.4rem)` | Line-height 2.3 for the marks |
-| Arabic interface | IBM Plex Sans Arabic | As the Latin role, 300 / 400 / 600 | No tracking or uppercase; line-height 1.85. Used only in the Arabic edition and on the language switch |
-
-### Shape, space, motion
-
-| Group | Values |
-|---|---|
-| Radius | `--r-sm` 4px (tags), `--r-md` 8px (buttons), `--r-lg` 12px (rows), `--r-xl` 24px (cards), `--r-pill` (chips) |
-| Space | 4, 8, 12, 16, 24, 32, 48, 72 px (`--s-1` to `--s-8`) |
-| Border | 1px. The site's computed `0.8px` is 1px at 125% display scaling |
-| Elevation | Hairline first. Only the flashcard and dialogs use `--shadow-lg` |
-| Motion | 120ms color and border changes; 80ms word highlight; 200ms flashcard rise; 260ms view entrance; all off under `prefers-reduced-motion` |
-| Layers | Header and tab bar `z-index: 30`; sticky grades `2`; toast `20`. The header's blur is on `.top::before`, so the tab bar inside it can stay fixed to the viewport |
-
-## Glass buttons
-
-Every button is glass: a translucent fill, a top-to-bottom sheen, a lit top edge and a soft shadow (`--glass-*` tokens). This departs from xintra.org, whose buttons are flat.
-
-- **Neutral** buttons use `--glass-bg`. **Filled** ones (the primary action and anything selected) use `--glass-primary`, a deeper tint than the solid primary, because it blends with what is behind it.
-- **Shared stylesheet.** The rules live in `site/css/glass-buttons.css`, a copy of `husseinbenz-website/shared/glass-buttons.css` synced by `tools/sync-glass.py` in that repo, so edit the canonical file. Tarteel's tints stay in the `--glass-*` tokens in `style.css`.
-- **Blur.** The shared stylesheet blurs every button (8px). At most 31 are blurred at once, on the Symbols page. Scrolling smoothness on low-end phones has not been measured.
-- **Contrast is tested on the blended color.** `tools/audit_site.cjs` fails if button text drops below 4.5:1 in either theme.
-- `prefers-reduced-transparency` and forced-colors modes get solid buttons.
-
-## Components
-
-| Component | Class | Variants | States |
-|---|---|---|---|
-| Button | `.btn` | default (filled glass), `.soft` (neutral glass), `.big` | hover, active, focus, disabled |
-| Audio button | `.play` | `.big` | `aria-pressed` while playing |
-| Speed button | `.speed` | `.big` | Cycles 1×, 0.75×, 0.5×; saved |
-| Action button | `.btn.soft.act` | `.big`, `.rec-on` | An icon and a label: Listen and repeat, Play all, Record. `aria-pressed` while running |
-| Word | `.w` | inside `.verse.can-tap` | `.now` while recited; hover and pointer cursor only where tapping plays the word |
-| Language switch | `.language-btn` | | Hover, focus; labeled in the language it switches to |
-| Main navigation | `.nav` | header links from 761px; a fixed tab bar with icons below | `aria-current="page"`. Hidden during a flashcard session on phones, where the session's own ✕ leads back |
-| Live demo | `.demo` | | Home page, new visitors only: a playable verse inside the hero |
-| Today panel | `.goal`, `.ring`, `.week` | | Home page, returning learners: goal ring, streak, seven-day strip |
-| Method | `.method` | | Three numbered cards |
-| Settings | `.settings`, `.set-row`, `.set-label` | `.num-toggle` | Labeled groups of toggles |
-| Meter | `.meter` | | A 3px share bar: cards learned in a deck, today's goal |
-| Session summary | `.summary` | | Three `.stat` tiles after a sitting |
-| Contrast note | `.contrast` | | After a wrong identify answer: the rule that was chosen, beside the right one |
-| Search | `.search` | | Focus |
-| Toggle | `.toggle` | | `aria-pressed` |
-| Step tab | `.step` | | `aria-current`, `.done` |
-| Eyebrow | `.eyebrow` | | |
-| Card | `.card`, `.path-card`, `.level-card`, `.deck` | | hover border on links |
-| Verse | `.verse` | `.ar.sm` | Always shows the surah and verse label |
-| Rule chip | `.chip` | link or plain | hover |
-| Tag | `.tag`, `.here` | lime for "you are here" | |
-| Flashcard | `.flash` | recite, identify, concept, symbol, color | front, answer |
-| Grade | `.grade` | `.g0` to `.g3` | hover, keys 1 to 4 |
-| Answer option | `.opt` | `.right`, `.wrong` | hover, disabled |
-
-## Audit
-
-Run in the browser across every route and card type, in both themes.
-
-| Check | Result |
-|---|---|
-| Text contrast (4.5:1, or 3:1 for large text and Arabic) | 7,540 checks, 0 failures |
-| Arabic font and tracking | 1,050 checks. The 2 remaining font issues (level descriptions) were then fixed, but the audit was not re-run after that fix |
-| Horizontal overflow at 390px | None on the 8 routes tested |
-
-Rule colors changed to pass on white: Ghunnah `#E8790C` to `#D96E06`, and the three grays `#9A97A8` to `#8C8C98`. Dark-theme grays also moved, `#8C8A9C` to `#8E8E9A`.
+| Theme | Weakest | Strongest |
+|---|---|---|
+| Light (white) | Idgham Shafawi 3.04:1; Mutajanisayn 3.25:1; the three grays 3.32:1 | Necessary Madd 14.1:1 |
+| Dark | the three grays 6.11:1 (4.37:1 under the recited word's tint) | Idgham Shafawi 13.6:1 |
 
 ### Known gap
 
 In the dark theme the madd blues are hard to tell apart and no longer get deeper with length: Natural `#7CB3FF`, Permissible `#A99BFF`, Obligatory `#8499FF`, Necessary `#B6A4FF`. The light theme is fine. Changing them changes what learners memorize, so they were left for a separate decision.
+
+## Type
+
+| Role | Font | Size | Notes |
+|---|---|---|---|
+| Interface | DM Sans; IBM Plex Sans Arabic in the Arabic edition | 12, 14, 16, 20, 24, 32px | Sentence case, no monospace; counts use `tabular-nums` |
+| Quran | KFGQPC Hafs V22 | `clamp(2rem, 6vw, 3.25rem)`; `.sm` 1.5 to 2rem; `.lg` 2.25 to 3.75rem | Line height 2.2 for the marks, `letter-spacing: 0` |
+
+## Shape, space, layout
+
+- Radius `--radius` 10px, with 6, 8 and 14px steps. Hairline borders; the only shadows are the light ones shadcn gives cards, menus and sheets. No gradients, glass or glow. Cards are not nested.
+- 4px spacing grid.
+- **Browse layout:** from 1024px a 256px sidebar at the inline start and a top bar; below it a top bar and a fixed tab bar with the four destinations.
+- **Focus layout** (lesson, sitting): one sticky top bar and one sticky bottom bar, nothing else.
+- **Short screens** (500px high or less, a phone held sideways): the top bar is one row, the answer controls are one row, helper text is hidden, and the verse is smaller, so a card's whole verse is visible without scrolling. Tailwind variant `short:`.
+- **Narrow focus bar** (360px or less, or short and narrower than 900px): the color key button shows only its icon; its name stays for screen readers. Variant `tight:`.
+- RTL uses logical utilities only; arrows and chevrons get `rtl:rotate-180`.
+
+## Components
+
+shadcn: accordion, button, card, collapsible, command, dialog, dropdown menu, input, progress, select, separator, sheet, sidebar, skeleton, tabs, toggle, toggle group, tooltip.
+
+Learning tools, in `web/src/components/tajweed/`:
+
+| Component | What it is |
+|---|---|
+| `Verse` | A fragment with its surah and verse label; words can be tapped where allowed |
+| `PlayButtons`, `PlayAllButton`, `SpeedButton` | Listen, listen and repeat, speed (1×, 0.75×, 0.5×) |
+| `RuleChip`, `RuleChips` | A rule's color swatch and name |
+| `ColorKeyList` | The color key, in the side sheet and on the Reference page |
+| `RuleCard` | Arabic name, letters, length, how to spot it |
+| `ProgressRing`, `Noor` | Daily goal; the mascot, on empty and finished screens |
+
+## Controls and motion
+
+- One primary (filled) button per screen. Everything else is outline, ghost or a link. A button names its action ("Review 12 cards").
+- Targets at least 44px below 1024px wide. Visible focus outlines. Keyboard hints only where there is a keyboard.
+- Motion is short and functional, and off under `prefers-reduced-motion`, except the *listen and repeat* timer, which is information.
+
+## Contrast and layout checks
+
+`tools/audit_site.cjs` measures text against the pixels actually behind it (4.5:1, 3:1 for large text and Arabic), checks every route at 390px and 1280px in both themes and both languages for sideways overflow, and checks that cards fit on sideways phones. The latest numbers are in [`AUDIT.md`](AUDIT.md). It is not a full accessibility audit.

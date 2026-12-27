@@ -1,0 +1,209 @@
+/* Tarteel interface: shadcn/ui on the neutral base. See docs/REDESIGN.md, "Visual system".
+ * The only color on screen is tajweed (site/css/tajweed.css), plus right/wrong and destructive. */
+@import "tailwindcss" source(none);
+@import "tw-animate-css";
+@import "./styles/learning.css";
+@source "./";
+
+/* <html data-theme> is always "light" or "dark": tajweed.css reads it too. */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+/* A phone held sideways: very little height. */
+@custom-variant short (@media (max-height: 500px));
+/* No room for the color key's name in a focus top bar. */
+@custom-variant tight {
+  @media (max-width: 360px), (max-height: 500px) and (max-width: 899px) {
+    @slot;
+  }
+}
+
+:root {
+  --font-ui: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-quran: "KFGQPC Hafs", "Amiri Quran", "Traditional Arabic", serif;
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.5 0 0);
+  --accent: oklch(0.955 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.54 0.22 27.3);
+  --border: oklch(0.915 0 0);
+  --input: oklch(0.87 0 0);
+  --ring: oklch(0.55 0 0);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.94 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.915 0 0);
+  --sidebar-ring: oklch(0.55 0 0);
+  /* answers: always beside an icon and a word */
+  --good: #14733f;
+  --good-soft: #e3f6ea;
+  --bad: #b4232a;
+  --bad-soft: #fde8e9;
+  /* the letters asked about, and the word being recited: neutral, behind the letters */
+  --hl: rgba(17, 17, 19, 0.13);
+  --word-now: transparent;
+  --word-ring: rgba(17, 17, 19, 0.5);
+  /* the line under the letters asked about: well over 3:1 against the page */
+  --mark-line: rgba(17, 17, 19, 0.65);
+  --on-swatch: #ffffff;
+  color-scheme: light;
+}
+:root[dir="rtl"] {
+  --font-ui: "IBM Plex Sans Arabic", "DM Sans", Tahoma, "Segoe UI", sans-serif;
+}
+:root[data-theme="dark"] {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.185 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.245 0 0);
+  --muted-foreground: oklch(0.73 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.7 0.19 22.2);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 18%);
+  --ring: oklch(0.7 0 0);
+  --sidebar: oklch(0.175 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.922 0 0);
+  --sidebar-primary-foreground: oklch(0.205 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.7 0 0);
+  --good: #5fd592;
+  --good-soft: #15301f;
+  --bad: #ff8a8f;
+  --bad-soft: #3b1d21;
+  --hl: rgba(255, 255, 255, 0.2);
+  --word-now: rgba(255, 255, 255, 0.1);
+  --word-ring: rgba(255, 255, 255, 0.45);
+  --mark-line: rgba(255, 255, 255, 0.65);
+  --on-swatch: #111113;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: var(--font-ui);
+  --font-quran: var(--font-quran);
+  --text-3xl: 2rem;
+  --text-3xl--line-height: 1.25;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+  /* Phones and tablets: shadcn controls are at least 44px, whatever their size prop says. */
+  @media (max-width: 1023.98px) {
+    [data-slot="button"],
+    [data-slot="input"],
+    [data-slot="select-trigger"],
+    [data-slot="toggle"],
+    [data-slot="toggle-group-item"],
+    [data-slot="tabs-trigger"] {
+      min-height: 2.75rem;
+      min-width: 2.75rem;
+    }
+  }
+}
+
+/* The tab list has a fixed height of its own; let it follow its 44px triggers. */
+@media (max-width: 1023.98px) {
+  [data-slot="tabs-list"] {
+    height: auto !important;
+  }
+}
+
+/* Tracking breaks Arabic letter joining. */
+[dir="rtl"] *,
+[lang="ar"] {
+  letter-spacing: 0 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  /* the listen-and-repeat bar is information, not decoration: it keeps its time */
+  .verse.is-turn::after {
+    animation-duration: var(--turn, 3s) !important;
+    animation-timing-function: steps(6) !important;
+  }
+}

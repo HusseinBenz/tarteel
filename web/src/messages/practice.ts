@@ -1,0 +1,38 @@
+/* New Arabic strings of the practice hub, deck and drill pages: { "English string": "العربية" }. */
+import { forms } from "./session"
+
+export const practice: Record<string, string> = {
+  ...forms("Every card, shuffled: {n} cards", ["لا بطاقات", "كل البطاقات بترتيب عشوائي: بطاقة واحدة", "كل البطاقات بترتيب عشوائي: بطاقتان", "كل البطاقات بترتيب عشوائي: {n} بطاقات", "كل البطاقات بترتيب عشوائي: {n} بطاقة"]),
+  "Nothing from your lessons is waiting. These come from lessons ahead.": "لا شيء من دروسك ينتظرك. هذه من دروس لم تبلغها بعد.",
+  "Add 1 new card from outside your lessons": "أضف بطاقة جديدة من خارج دروسك",
+  "The next review is due {when}.": "موعد المراجعة التالية: {when}.",
+  "Practice settings": "إعدادات التدريب",
+  "Train one skill": "تدرب على مهارة واحدة",
+  "Which cards": "أي البطاقات",
+  "My lessons": "دروسي",
+  "Whole course": "المنهج كله",
+  "The switch applies to Recite, Tell rules apart and Know the rules.": "ينطبق هذا الاختيار على «تلاوة» و«ميز بين الأحكام» و«اعرف الأحكام».",
+  "Read a fragment aloud, then compare with the reciter.": "اقرأ مقطعا بصوت مسموع، ثم قارن تلاوتك بتلاوة القارئ.",
+  "Name the rule on the highlighted letters.": "سم الحكم في الحروف المحددة.",
+  "Answer questions on what each rule means.": "أجب عن أسئلة في معنى كل حكم.",
+  "Name the marks of the Mushaf and what they ask of you.": "سم علامات المصحف وما تطلبه منك.",
+  "Say which rule each color stands for.": "اذكر الحكم الذي يدل عليه كل لون.",
+  "None from your lessons yet": "لا شيء من دروسك بعد",
+  "Practice by level": "تدرب حسب المستوى",
+  Level: "المستوى",
+  "No cards": "لا توجد بطاقات",
+  "No cards from your lessons yet": "لا توجد بطاقات من دروسك بعد",
+  "None of your finished lessons has cards for this skill. Finish a lesson that has some, or practice with the whole course.":
+    "لا يحتوي أي درس أكملته على بطاقات لهذه المهارة. أكمل درسا يحتوي عليها، أو تدرب على المنهج كله.",
+  "Practice the whole course": "تدرب على المنهج كله",
+  "Go to the course": "اذهب إلى المنهج",
+  ...forms("{n} cards", ["لا بطاقات", "بطاقة واحدة", "بطاقتان", "{n} بطاقات", "{n} بطاقة"]),
+  ...forms("{n} cards ready", ["لا بطاقات جاهزة", "بطاقة واحدة جاهزة", "بطاقتان جاهزتان", "{n} بطاقات جاهزة", "{n} بطاقة جاهزة"]),
+  ...forms("{n} due", ["لا بطاقات مستحقة", "بطاقة مستحقة واحدة", "بطاقتان مستحقتان", "{n} بطاقات مستحقة", "{n} بطاقة مستحقة"]),
+  ...forms("{n} new today", ["لا بطاقات جديدة اليوم", "بطاقة جديدة واحدة اليوم", "بطاقتان جديدتان اليوم", "{n} بطاقات جديدة اليوم", "{n} بطاقة جديدة اليوم"]),
+  ...forms("{n} cards at a time", ["لا شيء في كل مرة", "بطاقة واحدة في كل مرة", "بطاقتان في كل مرة", "{n} بطاقات في كل مرة", "{n} بطاقة في كل مرة"]),
+  ...forms("Review {n} cards", ["راجع", "راجع بطاقة واحدة", "راجع بطاقتين", "راجع {n} بطاقات", "راجع {n} بطاقة"]),
+  ...forms("Add {n} new cards from outside your lessons", ["لا بطاقات من خارج دروسك", "أضف بطاقة جديدة من خارج دروسك", "أضف بطاقتين جديدتين من خارج دروسك", "أضف {n} بطاقات جديدة من خارج دروسك", "أضف {n} بطاقة جديدة من خارج دروسك"]),
+  ...forms("Practice {n} cards anyway", ["تدرب على أي حال", "تدرب على بطاقة واحدة على أي حال", "تدرب على بطاقتين على أي حال", "تدرب على {n} بطاقات على أي حال", "تدرب على {n} بطاقة على أي حال"]),
+  ...forms("Practice all {n} cards", ["تدرب", "تدرب على البطاقة", "تدرب على البطاقتين", "تدرب على البطاقات كلها ({n})", "تدرب على البطاقات كلها ({n})"]),
+}

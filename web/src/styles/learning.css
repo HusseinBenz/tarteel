@@ -1,0 +1,275 @@
+/* Shared learning tools: the Quran text and everything js/audio.js drives.
+ * Classes it looks for or sets: .verse .w .can-tap .is-playing .is-turn --turn .now .said --p .t
+ * In the components layer, so Tailwind utilities can still adjust them. */
+@layer components {
+  .ar {
+    font-family: var(--font-quran);
+    direction: rtl;
+    unicode-bidi: isolate;
+    text-align: center;
+    font-size: clamp(2rem, 6vw, 3.25rem);
+    line-height: 2.2;
+    letter-spacing: 0;
+    word-spacing: 0.06em;
+    font-kerning: normal;
+    color: var(--foreground);
+    overflow-wrap: break-word;
+  }
+  .ar.sm {
+    font-size: clamp(1.5rem, 4.5vw, 2rem);
+  }
+  .ar.lg {
+    font-size: clamp(2.25rem, 7vw, 3.75rem);
+  }
+  .ar-inline {
+    font-family: var(--font-quran);
+    direction: rtl;
+    unicode-bidi: isolate;
+    font-size: 1.3em;
+    line-height: 1.6;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+  .letters {
+    font-family: var(--font-quran);
+    direction: rtl;
+    font-size: 1.875rem;
+    line-height: 1.8;
+    word-spacing: 0.3em;
+  }
+  .big-sign {
+    font-family: var(--font-quran);
+    direction: rtl;
+    text-align: center;
+    font-size: clamp(4rem, 14vw, 6rem);
+    line-height: 1.6;
+  }
+  /* "Tell rules apart": the letters being asked about. A marker around them with a line under it.
+   * Painted as a background of a set height, because an inline box of the Mushaf font is as tall as
+   * the whole line; a background also leaves the letters' colors and joining alone. */
+  .tj-mark {
+    background:
+      linear-gradient(var(--mark-line), var(--mark-line)) no-repeat 0 calc(50% + 0.65em) / 100% 3px,
+      linear-gradient(var(--hl), var(--hl)) no-repeat center / 100% 1.3em;
+  }
+
+  .verse {
+    position: relative;
+    min-width: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    background: var(--card);
+    padding: 0.75rem 1rem 1rem;
+    text-align: center;
+    transition: border-color 120ms;
+  }
+  .verse.is-playing,
+  .verse.is-turn {
+    border-color: var(--word-ring);
+  }
+  /* The word being recited: outlined, never recolored. Its letters keep their rule colors. */
+  .w {
+    border-radius: 0.16em;
+    outline: 1.5px solid transparent;
+    outline-offset: 0.09em;
+    transition: background-color 80ms linear, box-shadow 80ms linear, outline-color 80ms linear;
+  }
+  .w.now {
+    background: var(--word-now);
+    box-shadow: 0 0 0 0.09em var(--word-now);
+    outline-color: var(--word-ring);
+  }
+  .verse.can-tap .w {
+    cursor: pointer;
+  }
+  @media (hover: hover) {
+    .verse.can-tap .w:not(.now):hover {
+      outline-color: var(--input);
+    }
+  }
+  /* Listen and repeat: a bar runs out while it is the learner's turn. */
+  .verse.is-turn::after {
+    content: "";
+    position: absolute;
+    inset-inline: 1rem;
+    bottom: 4px;
+    height: 3px;
+    border-radius: 999px;
+    background: var(--foreground);
+    transform-origin: left;
+    animation: verse-turn var(--turn, 3s) linear forwards;
+  }
+  [dir="rtl"] .verse.is-turn::after {
+    transform-origin: right;
+  }
+  .verse-foot {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 0.25rem;
+  }
+  .verse-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    border-top: 1px solid var(--border);
+    padding-top: 0.75rem;
+  }
+  .label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    column-gap: 0.5rem;
+    font-size: 0.75rem;
+    line-height: 1.5rem;
+    color: var(--muted-foreground);
+  }
+  .label .surah-ar {
+    font-family: var(--font-quran);
+    font-size: 1.25em;
+  }
+  [dir="rtl"] .label .surah-ar {
+    display: none;
+  }
+  .label .tag {
+    unicode-bidi: isolate;
+    font-variant-numeric: tabular-nums;
+  }
+  .gloss {
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+  }
+  .note {
+    margin-top: 0.75rem;
+    border-radius: var(--radius-lg);
+    background: var(--muted);
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    text-align: start;
+  }
+
+  /* How far through the clip. */
+  .play,
+  .play-all,
+  .echo {
+    position: relative;
+    overflow: hidden;
+  }
+  .play::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 2px;
+    background: currentColor;
+    transform: scaleX(var(--p, 0));
+    transform-origin: left;
+  }
+  [dir="rtl"] .play::after {
+    transform-origin: right;
+  }
+  .play .icon-busy,
+  .play[aria-pressed="true"] .icon-idle,
+  .play-all .icon-busy,
+  .play-all[aria-pressed="true"] .icon-idle {
+    display: none;
+  }
+  .play[aria-pressed="true"] .icon-busy,
+  .play-all[aria-pressed="true"] .icon-busy {
+    display: block;
+  }
+  .play-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  /* A card of a sitting. The verse inside is not a second card. */
+  .flash .verse {
+    border: 0;
+    background: transparent;
+    padding-inline: 0;
+  }
+  .session-top .count {
+    direction: ltr;
+    unicode-bidi: isolate;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The focus layout's top bar: one row on wide screens, progress and steps below on narrow ones. */
+  .focus-bar {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-areas: "exit title colors more" "nav nav nav nav" "status status status status";
+    align-items: center;
+    column-gap: 0.5rem;
+  }
+  @media (min-width: 1024px) {
+    .focus-bar {
+      grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr) auto auto;
+      grid-template-areas: "exit title nav status colors more";
+      column-gap: 1rem;
+    }
+  }
+  /* A phone held sideways: everything on one row. */
+  @media (max-height: 500px) {
+    .focus-bar {
+      grid-template-columns: auto minmax(0, 1fr) auto auto auto auto;
+      grid-template-areas: "exit title nav status colors more";
+      column-gap: 0.25rem;
+    }
+  }
+
+  /* The text takes the full color of what surrounds it (4.5:1); only the frame is faint. */
+  kbd {
+    border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+    border-radius: var(--radius-sm);
+    padding: 0 0.3em;
+    font: inherit;
+    font-size: 0.75em;
+  }
+}
+
+/* Keyboard hints only where there is a keyboard: not on touch screens, not in the phone layout.
+ * Outside the layers on purpose, so that no utility class can bring them back. */
+@media (hover: none), (pointer: coarse), (max-width: 1023.98px) {
+  kbd,
+  .kbd-hint,
+  .hint-keys {
+    display: none;
+  }
+}
+
+@keyframes verse-turn {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* A phone held sideways (two sticky bars, very little height): the whole verse of a card is on
+ * screen without scrolling. Unlayered, so these win over the card's own sizes. */
+@media (max-height: 500px) {
+  .flash .ar.lg {
+    font-size: clamp(1.75rem, 9vh, 2.25rem);
+    line-height: 1.9;
+  }
+  .flash .big-sign {
+    font-size: 3.5rem;
+    line-height: 1.5;
+  }
+  .flash .verse {
+    padding-block: 0 0.25rem;
+  }
+  .example .verse .ar,
+  .lesson-context ~ * .verse .ar {
+    font-size: 2rem;
+    line-height: 1.9;
+  }
+}
