@@ -32,8 +32,7 @@ SITE = ROOT / "site"
 DIST = ROOT / "dist" / "anki"
 MEDIA = ROOT / "build" / "anki_media"
 FONT_FILE = "_UthmanicHafs-v22.ttf"
-UI_FONT = "_dm-sans-latin.woff2"
-MONO_FONT = "_dm-mono-400.woff2"
+UI_FONT = "_inter-roman-latin.woff2"
 
 AR_RUN = re.compile(r"(?:[؀-ۿݐ-ݿ‌]+(?:\s+(?=[؀-ۿݐ-ݿ]))?)+")
 
@@ -55,11 +54,10 @@ def css(legend: list[dict]) -> str:
     night = "\n".join(f".nightMode .tj-{c['id']} {{ color: {c['dark']}; }}\n.nightMode .bg-{c['id']} {{ background: {c['dark']}; }}" for c in legend)
     return f"""
 @font-face {{ font-family: "KFGQPC Hafs"; src: url("{FONT_FILE}"); }}
-@font-face {{ font-family: "DM Sans"; src: url("{UI_FONT}"); font-weight: 300 700; }}
-@font-face {{ font-family: "DM Mono"; src: url("{MONO_FONT}"); }}
-.card {{ font-family: "DM Sans", "Segoe UI", system-ui, -apple-system, sans-serif; font-size: 18px; line-height: 1.55; color: #111113; background: #f1f1f3; text-align: center; padding: 10px; }}
+@font-face {{ font-family: "Inter"; src: url("{UI_FONT}"); font-weight: 100 900; }}
+.card {{ font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; font-size: 18px; line-height: 1.55; color: #111113; background: #f1f1f3; text-align: center; padding: 10px; }}
 .nightMode.card, .nightMode .card {{ color: #f1f1f3; background: #111113; }}
-.kind {{ font-family: "DM Mono", ui-monospace, monospace; font-size: 11px; letter-spacing: .02em; text-transform: uppercase; color: #4d4d56; margin-bottom: 8px; }}
+.kind {{ font-family: "Inter", sans-serif; font-size: 11px; letter-spacing: .02em; text-transform: uppercase; color: #4d4d56; margin-bottom: 8px; }}
 .nightMode .kind {{ color: #b7b7bf; }}
 .verse {{ background: #ffffff; border: 1px solid #e4e4e7; border-radius: 24px; padding: 8px 12px 12px; margin: 8px auto; max-width: 640px; }}
 .nightMode .verse {{ background: #1f1f22; border-color: #393940; }}
@@ -69,7 +67,7 @@ def css(legend: list[dict]) -> str:
 .sign {{ font-family: "KFGQPC Hafs", "Amiri Quran", serif; direction: rtl; font-size: 84px; line-height: 1.7; }}
 .label {{ font-weight: 500; font-size: 14px; margin-top: 2px; }}
 .label .sar {{ font-family: "KFGQPC Hafs", "Amiri Quran", serif; font-size: 1.2em; font-weight: 400; }}
-.tag {{ display: inline-block; font-family: "DM Mono", ui-monospace, monospace; background: #f1f1f3; color: #4d4d56; border-radius: 4px; padding: 0 6px; font-size: 11px; letter-spacing: .02em; text-transform: uppercase; margin-inline-start: 4px; }}
+.tag {{ display: inline-block; font-family: "Inter", sans-serif; background: #f1f1f3; color: #4d4d56; border-radius: 4px; padding: 0 6px; font-size: 11px; letter-spacing: .02em; text-transform: uppercase; margin-inline-start: 4px; }}
 .nightMode .tag {{ background: #2a2a2e; color: #b7b7bf; }}
 .prompt {{ color: #4d4d56; margin: 6px 0; }}
 .nightMode .prompt {{ color: #b7b7bf; }}
@@ -85,7 +83,7 @@ def css(legend: list[dict]) -> str:
 .options {{ font-weight: 500; margin: 8px 0; }}
 .swatch {{ width: 92px; height: 92px; border-radius: 24px; margin: 8px auto; color: #ffffff; font-family: "KFGQPC Hafs", "Amiri Quran", serif; font-size: 52px; line-height: 92px; }}
 .nightMode .swatch {{ color: #111113; }}
-.big {{ font-family: "DM Mono", ui-monospace, monospace; font-weight: 400; font-size: 22px; line-height: 1.3; }}
+.big {{ font-family: "Inter", sans-serif; font-weight: 400; font-size: 22px; line-height: 1.3; }}
 hr#answer {{ border: 0; border-top: 1px solid #e4e4e7; margin: 12px auto; max-width: 640px; }}
 .nightMode hr#answer {{ border-top-color: #393940; }}
 {light}
@@ -261,8 +259,7 @@ def build() -> None:
 
     # ---- packages ------------------------------------------------------------
     (MEDIA / FONT_FILE).write_bytes((SITE / "fonts" / "UthmanicHafs-v22.ttf").read_bytes())
-    (MEDIA / UI_FONT).write_bytes((SITE / "fonts" / "dm-sans-latin.woff2").read_bytes())
-    (MEDIA / MONO_FONT).write_bytes((SITE / "fonts" / "dm-mono-400.woff2").read_bytes())
+    (MEDIA / UI_FONT).write_bytes((SITE / "fonts" / "inter-roman-latin.woff2").read_bytes())
 
     def write(fname: str, names: list[str]) -> dict:
         pkg = genanki.Package([decks[n] for n in names])

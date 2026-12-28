@@ -59,7 +59,7 @@
     'Quran text, KFGQPC Uthmanic Hafs font © King Fahd Glorious Quran Printing Complex, used unmodified under its free-use license.': 'النص وخط حفص العثماني © مجمع الملك فهد لطباعة المصحف الشريف، مستخدمان دون تعديل وفق رخصة الاستخدام المجاني.',
     'Tajweed annotation, word timings and word-by-word meanings via the Quran.com API.': 'بيانات التجويد وتوقيت الكلمات والمعاني المفردة من واجهة Quran.com. تحذف المعاني الإنجليزية من العرض العربي.',
     'Recitation: Mahmoud Khalil Al-Husary (Murattal), via EveryAyah.com.': 'التلاوة: الشيخ محمود خليل الحصري، مرتل، من EveryAyah.com.',
-    'Interface fonts: IBM Plex Sans Arabic, DM Sans and DM Mono (SIL Open Font License).': 'خطوط الواجهة: IBM Plex Sans Arabic للعربية وDM Sans وDM Mono للاتينية، برخصة SIL Open Font License.',
+    'Interface fonts: IBM Plex Sans Arabic and Inter (SIL Open Font License).': 'خطوط الواجهة: IBM Plex Sans Arabic للعربية وInter للاتينية، برخصة SIL Open Font License.',
     'Natural-madd coloring on unmarked letters is added by this project.': 'أضاف المشروع تلوين المد الطبيعي في المواضع غير الملونة في المصدر.',
     'Review progress': 'تقدم المراجعة', 'No cards match your filters. Enable card types to practice this lesson.': 'لا تطابق أي بطاقات اختياراتك. فعل أنواع البطاقات للتدرب على هذا الدرس.',
     'Lesson steps': 'خطوات الدرس',

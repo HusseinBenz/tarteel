@@ -165,7 +165,7 @@ const routes = [
 ];
 /* Latin words that belong in the Arabic edition: names of sources, fonts and libraries, key names,
  * and the nonsense the audit itself types into the search. */
-const LATIN_OK = /Anki|Quran\.com|EveryAyah\.com|IBM Plex Sans Arabic|DM Sans|DM Mono|SIL Open Font License|React|shadcn\/ui|Radix|Lucide|\bMIT\b|\bISC\b|Ctrl K|\bEsc\b|zzzz/g;
+const LATIN_OK = /Anki|Quran\.com|EveryAyah\.com|IBM Plex Sans Arabic|Inter|SIL Open Font License|React|shadcn\/ui|Radix|Lucide|\bMIT\b|\bISC\b|Ctrl K|\bEsc\b|zzzz/g;
 
 /** Untranslated text, and anything wider than the screen: the whole page, shell and sheets included. */
 const inspect = page => page.evaluate(() => {

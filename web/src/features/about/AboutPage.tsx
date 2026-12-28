@@ -15,7 +15,7 @@ const CREDITS = [
   "Quran text, KFGQPC Uthmanic Hafs font © King Fahd Glorious Quran Printing Complex, used unmodified under its free-use license.",
   "Tajweed annotation, word timings and word-by-word meanings via the Quran.com API.",
   RECITATION,
-  "Interface fonts: IBM Plex Sans Arabic and DM Sans (SIL Open Font License).",
+  "Interface fonts: IBM Plex Sans Arabic and Inter (SIL Open Font License).",
   "Interface built with React, shadcn/ui, Radix and Lucide (MIT and ISC licenses).",
   "Natural-madd coloring on unmarked letters is added by this project.",
 ]

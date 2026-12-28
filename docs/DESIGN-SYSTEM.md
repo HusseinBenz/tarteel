@@ -45,7 +45,7 @@ In the dark theme the madd blues are hard to tell apart and no longer get deeper
 
 | Role | Font | Size | Notes |
 |---|---|---|---|
-| Interface | DM Sans; IBM Plex Sans Arabic in the Arabic edition | 12, 14, 16, 20, 24, 32px | Sentence case, no monospace; counts use `tabular-nums` |
+| Interface | Inter; IBM Plex Sans Arabic in the Arabic edition | 12, 14, 16, 20, 24, 32px | Sentence case, no monospace; counts use `tabular-nums` |
 | Quran | KFGQPC Hafs V22 | `clamp(2rem, 6vw, 3.25rem)`; `.sm` 1.5 to 2rem; `.lg` 2.25 to 3.75rem | Line height 2.2 for the marks, `letter-spacing: 0` |
 
 ## Shape, space, layout
