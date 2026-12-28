@@ -7,8 +7,8 @@
  *
  * Both versions are stamped by tools/build_site.py. A new one retires the old caches.
  */
-const VERSION = 'e3b19e9bab';
-const MEDIA_VERSION = '0e8f8e3a52';
+const VERSION = 'a30ca2e4cc';
+const MEDIA_VERSION = '54215b0848';
 const SHELL = 'tarteel-shell-' + VERSION;
 const MEDIA = 'tarteel-media-' + MEDIA_VERSION;
 
